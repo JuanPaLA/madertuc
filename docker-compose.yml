@@ -2,7 +2,9 @@ version: '3.8'
 
 services:
   wordpress:
-    image: wordpress:php8.2-apache
+    build:
+      context: .
+      dockerfile: wordpress.Dockerfile
     restart: always
     ports:
       - "8080:80"
@@ -12,7 +14,7 @@ services:
       WORDPRESS_DB_PASSWORD: wppass
       WORDPRESS_DB_NAME: wpdb
     volumes:
-      - ./optimizer-plugin:/var/www/html/wp-content/plugins/optimizer
+      # Remove plugin bind-mount; now it's baked into image
       - ./optimizer-plugin/wp-config.php:/var/www/html/wp-config.php
     depends_on:
       - db
