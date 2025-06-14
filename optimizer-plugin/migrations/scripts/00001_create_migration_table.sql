@@ -1,0 +1,7 @@
+CREATE TABLE IF NOT EXISTS madertuc_migrations (
+    id MEDIUMINT(9) NOT NULL AUTO_INCREMENT,
+    migration_file VARCHAR(255) NOT NULL,
+    checksum VARCHAR(32) NOT NULL,
+    executed_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (id)
+);

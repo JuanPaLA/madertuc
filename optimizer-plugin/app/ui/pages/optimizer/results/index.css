@@ -1,0 +1,47 @@
+body {
+    font-family: "Segoe UI", Roboto, sans-serif;
+    background-color: #f9f9f9;
+    margin: 0;
+    padding: 0;
+}
+
+.page-content {
+    padding: 40px 20px;
+    background-color: #fdf7ef;
+    display: flex;
+    justify-content: center;
+    flex-grow: 1;
+}
+
+main {
+    width: 100%;
+    max-width: 1200px;
+    font-size: 14px;
+}
+
+#order-id-column {
+    cursor: pointer;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+th, td {
+    border: 1px solid #ddd;
+    padding: 8px 10px;
+    text-align: center;
+    vertical-align: middle;
+}
+
+th {
+    background-color: #f0e4d7;
+    font-weight: 600;
+}
+
+tr:nth-child(even) td {
+    background-color: #fafafa;
+}

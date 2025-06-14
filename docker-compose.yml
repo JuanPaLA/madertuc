@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+  wordpress:
+    image: wordpress:php8.2-apache
+    restart: always
+    ports:
+      - "8080:80"
+    environment:
+      WORDPRESS_DB_HOST: db:3306
+      WORDPRESS_DB_USER: wpuser
+      WORDPRESS_DB_PASSWORD: wppass
+      WORDPRESS_DB_NAME: wpdb
+    volumes:
+      - ./optimizer-plugin:/var/www/html/wp-content/plugins/optimizer
+      - ./optimizer-plugin/wp-config.php:/var/www/html/wp-config.php
+    depends_on:
+      - db
+
+  db:
+    image: mysql:5.7
+    restart: always
+    environment:
+      MYSQL_DATABASE: wpdb
+      MYSQL_USER: wpuser
+      MYSQL_PASSWORD: wppass
+      MYSQL_ROOT_PASSWORD: rootpass
+    volumes:
+      - db_data:/var/lib/mysql
+
+  flask:
+    build:
+      context: ./optimizer-service
+    ports:
+      - "4000:4000"
+    restart: always
+
+volumes:
+  db_data:

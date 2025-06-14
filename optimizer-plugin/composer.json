@@ -1,0 +1,22 @@
+{
+  "name": "madertuc/optimizer",
+  "autoload": {
+    "psr-4": {
+      "OPTIMIZER\\Api\\": "api/",
+      "OPTIMIZER\\App\\": "app/",
+      "OPTIMIZER\\Migrations\\": "migrations/"
+    }
+  },
+  "authors": [
+    {
+      "name": "YP"
+    }
+  ],
+  "require-dev": {
+    "phpunit/phpunit": "^10.4"
+  },
+  "require": {
+    "tecnickcom/tcpdf": "^6.9",
+    "phpoffice/phpspreadsheet": "3.6"
+  }
+}

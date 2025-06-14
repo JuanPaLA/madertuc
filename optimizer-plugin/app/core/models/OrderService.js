@@ -1,0 +1,10 @@
+console.log('ORDER SERVICE')
+class OrderService {
+
+    /**
+     * @param {CreateOrderViewModel} model
+     * @returns {Promise<object>}
+     */
+    async create(model) {}
+
+}

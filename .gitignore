@@ -1,0 +1,30 @@
+# Global ignores
+.DS_Store
+Thumbs.db
+*.log
+*.pyc
+__pycache__/
+.env
+
+# Node-related (in case JS is ever used)
+node_modules/
+
+# Docker
+*.pid
+db_data/
+*.tar
+docker-compose.override.yml
+
+# === optimizer-plugin (WordPress plugin) ===
+optimizer-plugin/vendor/
+optimizer-plugin/vendor/          # Composer dependencies
+optimizer-plugin/*.zip            # If you export the plugin as zip
+optimizer-plugin/wp-config.php    # Sensitive WordPress config
+
+# === optimizer-service (Flask service) ===
+optimizer-service/.venv/          # Virtual environment
+optimizer-service/__pycache__/   # Python bytecode
+optimizer-service/*.pyc
+optimizer-service/instance/      # Flask instance folder if used
+optimizer-service/*.sqlite       # SQLite DB if used
+optimizer-service/.env           # Environment variables

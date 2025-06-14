@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="d0d145ea-6a71-42bb-bec6-9028df6bd18e" name="Changes" comment="" />
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="ComposerSettings" synchronizationState="SYNCHRONIZE">
+    <pharConfigPath>$PROJECT_DIR$/optimizer-plugin/composer.json</pharConfigPath>
+    <execution>
+      <executable path="composer" />
+    </execution>
+  </component>
+  <component name="DrupalConfiguration">
+    <drupalPath />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="JoomlaConfiguration">
+    <joomlaConfigPath />
+    <joomlaPath />
+  </component>
+  <component name="PhpWorkspaceProjectConfiguration" interpreter_name="C:\php\php.exe">
+    <include_path>
+      <path value="$PROJECT_DIR$/optimizer-plugin/vendor/phpunit/phpunit" />
+      <path value="$PROJECT_DIR$/optimizer-plugin/vendor/sebastian/object-enumerator" />
+      <path value="$PROJECT_DIR$/optimizer-plugin/vendor/phpunit/php-text-template" />
+      <path value="$PROJECT_DIR$/optimizer-plugin/vendor/sebastian/lines-of-code" />
+      <path value="$PROJECT_DIR$/optimizer-plugin/vendor/sebastian/code-unit" />
+      <path value="$PROJECT_DIR$/optimizer-plugin/vendor/phpunit/php-timer" />
+      <path value="$PROJECT_DIR$/optimizer-plugin/vendor/sebastian/comparator" />
+      <path value="$PROJECT_DIR$/optimizer-plugin/vendor/theseer/tokenizer" />
+      <path value="$PROJECT_DIR$/optimizer-plugin/vendor/sebastian/cli-parser" />
+      <path value="$PROJECT_DIR$/optimizer-plugin/vendor/sebastian/exporter" />
+      <path value="$PROJECT_DIR$/optimizer-plugin/vendor/sebastian/complexity" />
+      <path value="$PROJECT_DIR$/optimizer-plugin/vendor/sebastian/version" />
+      <path value="$PROJECT_DIR$/optimizer-plugin/vendor/sebastian/environment" />
+      <path value="$PROJECT_DIR$/optimizer-plugin/vendor/sebastian/recursion-context" />
+      <path value="$PROJECT_DIR$/optimizer-plugin/vendor/markbaker/matrix" />
+      <path value="$PROJECT_DIR$/optimizer-plugin/vendor/sebastian/code-unit-reverse-lookup" />
+      <path value="$PROJECT_DIR$/optimizer-plugin/vendor/nikic/php-parser" />
+      <path value="$PROJECT_DIR$/optimizer-plugin/vendor/sebastian/global-state" />
+      <path value="$PROJECT_DIR$/optimizer-plugin/vendor/markbaker/complex" />
+      <path value="$PROJECT_DIR$/optimizer-plugin/vendor/sebastian/object-reflector" />
+      <path value="$PROJECT_DIR$/optimizer-plugin/vendor/composer" />
+      <path value="$PROJECT_DIR$/optimizer-plugin/vendor/phar-io/version" />
+      <path value="$PROJECT_DIR$/optimizer-plugin/vendor/phar-io/manifest" />
+      <path value="$PROJECT_DIR$/optimizer-plugin/vendor/psr/http-message" />
+      <path value="$PROJECT_DIR$/optimizer-plugin/vendor/psr/simple-cache" />
+      <path value="$PROJECT_DIR$/optimizer-plugin/vendor/psr/http-client" />
+      <path value="$PROJECT_DIR$/optimizer-plugin/vendor/psr/http-factory" />
+      <path value="$PROJECT_DIR$/optimizer-plugin/vendor/maennchen/zipstream-php" />
+      <path value="$PROJECT_DIR$/optimizer-plugin/vendor/tecnickcom/tcpdf" />
+      <path value="$PROJECT_DIR$/optimizer-plugin/vendor/myclabs/deep-copy" />
+      <path value="$PROJECT_DIR$/optimizer-plugin/vendor/phpoffice/phpspreadsheet" />
+      <path value="$PROJECT_DIR$/optimizer-plugin/vendor/phpunit/php-code-coverage" />
+      <path value="$PROJECT_DIR$/optimizer-plugin/vendor/phpunit/php-invoker" />
+      <path value="$PROJECT_DIR$/optimizer-plugin/vendor/sebastian/diff" />
+      <path value="$PROJECT_DIR$/optimizer-plugin/vendor/phpunit/php-file-iterator" />
+      <path value="$PROJECT_DIR$/optimizer-plugin/vendor/sebastian/type" />
+      <path value="$PROJECT_DIR$/../../xampp/htdocs/wordpress" />
+    </include_path>
+  </component>
+  <component name="ProjectId" id="2yVjgjOgCO8YxRbZODfwUAGoq79" />
+  <component name="ProjectLevelVcsManager" settingsEditedManually="true" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+    <option name="showMembers" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Docker.docker-compose.yml: Compose Deployment.executor": "Run",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "WebServerToolWindowFactoryState": "true",
+    "git-widget-placeholder": "master",
+    "ignore.virus.scanning.warn.message": "true",
+    "last_opened_file_path": "C:/xampp/htdocs/wordpress",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "settings.editor.selected.configurable": "settings.php.frameworks",
+    "vue.rearranger.settings.migration": "true"
+  }
+}]]></component>
+  <component name="RecentsManager">
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\JP DEV\madertuc-optimizer\optimizer-plugin\migrations\scripts" />
+    </key>
+  </component>
+  <component name="RunManager">
+    <configuration default="true" type="docker-deploy" factoryName="docker-compose.yml" temporary="true">
+      <deployment type="docker-compose.yml">
+        <settings />
+      </deployment>
+      <method v="2" />
+    </configuration>
+    <configuration name="docker-compose.yml: Compose Deployment" type="docker-deploy" factoryName="docker-compose.yml" temporary="true" server-name="Docker">
+      <deployment type="docker-compose.yml">
+        <settings>
+          <option name="sourceFilePath" value="docker-compose.yml" />
+        </settings>
+      </deployment>
+      <method v="2" />
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="Docker.docker-compose.yml: Compose Deployment" />
+      </list>
+    </recent_temporary>
+  </component>
+  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="d0d145ea-6a71-42bb-bec6-9028df6bd18e" name="Changes" comment="" />
+      <created>1749926747948</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1749926747948</updated>
+      <workItem from="1749926748932" duration="7144000" />
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="WordPressConfiguration" enabled="true">
+    <wordpressPath>C:\xampp\htdocs\wordpress</wordpressPath>
+  </component>
+  <component name="XSLT-Support.FileAssociations.UIState">
+    <expand />
+    <select />
+  </component>
+</project>

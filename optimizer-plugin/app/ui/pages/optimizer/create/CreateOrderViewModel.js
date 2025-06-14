@@ -1,0 +1,257 @@
+class CreateOrderViewModel extends DefaultViewModel {
+    /**
+     * @param {CreateOrderView} view
+     */
+    constructor(view) {
+        super();
+        this._addObserver(() => view.update(this));
+        /**** @type {Piece[]}*/
+        this.rows = [new Piece(1)]
+        /**** @type {string}*/
+        this.projectName = `Proyecto: ${new Date().toLocaleDateString()}`
+        /**** @type {string}*/
+        this.customerNID = '34185860'
+        /**** @type {string}*/
+        this.customerName = 'Juan Pablo López'
+        /**** @type {string}*/
+        this.customerEmail = 'juanlopezalurralde@gmail.com'
+        /**** @type {string}*/
+        this.boardType = BoardType.AGLOMERADO_M_BLANCO_SOFT
+        this.narrowBanding = null
+        this.broadBanding = null
+        /**** @type {Piece|null}*/
+        this.selectedPiece = null
+        /**** @type {boolean}*/
+        this.isLoading = false
+    }
+
+    /**
+     * @param {boolean} value
+     */
+    setLoading(value) {
+        this.isLoading = value
+        this.notifyObservers()
+    }
+
+    /**
+     * @param {string} value
+     */
+    setProjectName(value) {
+        this.projectName = value;
+        this.notifyObservers();
+    }
+
+    /**
+     * @param {string} type
+     */
+    setBoardType(type) {
+        this.boardType = type
+        this.notifyObservers()
+    }
+
+    /**
+     * @param {string} value
+     */
+    setNarrowBandingType(value) {
+        this.narrowBanding = value
+        this.notifyObservers()
+    }
+
+    /**
+     * @param {string} value
+     */
+    setBroadBandingType(value) {
+        this.broadBanding = value
+        this.notifyObservers()
+    }
+
+    /**
+     * @param {string} value
+     */
+    setCustomerNID(value) {
+        this.customerNID = value
+        this.notifyObservers()
+    }
+
+    /**
+     * @param {string} value
+     */
+    setCustomerName(value) {
+        this.customerName = value
+        this.notifyObservers()
+    }
+
+    /**
+     * @param {string} value
+     */
+    setCustomerEmail(value) {
+        this.customerEmail = value
+        this.notifyObservers()
+    }
+
+    /**
+     *
+     * @param {number} rowNumber
+     * @param {number} value
+     */
+    setQuantityForRow(rowNumber, value) {
+        let row = this._getOrCreateRow(rowNumber);
+        row.setQuantity(value);
+        this.notifyObservers()
+    }
+
+    /**
+     *
+     * @param {number} rowNumber
+     * @param {number} value
+     */
+    setBaseForRow(rowNumber, value) {
+        let row = this._getOrCreateRow(rowNumber)
+        row.setBase(value)
+        this.notifyObservers()
+    }
+
+    /**
+     *
+     * @param {number} rowNumber
+     * @param {number} value
+     */
+    setHeightForRow(rowNumber, value){
+        let row = this._getOrCreateRow(rowNumber)
+        row.setHeight(value)
+        this.notifyObservers()
+    }
+
+    /**
+     * @param {string} edgeBanding
+     * @param {string} edge
+     * @param {number} rowNumber
+     */
+    setBandingForEdgeInRow(edgeBanding, edge, rowNumber) {
+        let row = this._getOrCreateRow(rowNumber)
+        if (edgeBanding === EdgeBanding.FINO && !this.narrowBanding) {
+            throw new Error('Debe elegir un tipo de canto FINO primero')
+        }
+        if (edgeBanding === EdgeBanding.GRUESO && !this.broadBanding) {
+            throw new Error('Debe elegir un tipo de canto GRUESO primero')
+        }
+        row.setEdgeBanding(edge, edgeBanding)
+        this.notifyObservers()
+    }
+
+    /**
+     *
+     * @param {number} rowNumber
+     * @param {string} value
+     */
+    setGrainForRow(rowNumber, value) {
+        let row = this._getOrCreateRow(rowNumber)
+        row.setGrain(Grain.fromString(value))
+        this.notifyObservers()
+    }
+
+    /**
+     * @param {int} row
+     */
+    selectPieceByRow(row) {
+        this.selectedPiece = this.rows.find(it => it.row === row)
+        this.notifyObservers()
+    }
+
+    /**
+     * @param {number} rowNumber
+     * @param {string} value
+     */
+    setCommentsForRow(value, rowNumber) {
+        let row = this._getOrCreateRow(rowNumber)
+        row.setComments(value)
+        console.log(this.rows)
+        this.notifyObservers()
+    }
+
+    addNewPiece() {
+        let maxRowNumber = this.rows.reduce((max, row) => Math.max(max, row.row), 0)
+        let newRowNumber = maxRowNumber + 1
+        let newRow = new Piece(newRowNumber)
+        this.rows.push(newRow)
+        this.notifyObservers()
+    }
+
+    /**
+     * @param {number} rowNumber
+     */
+    removePiece(rowNumber) {
+        if (this.rows.length > 1) {
+            this.rows = this.rows.filter(it => it.row !== rowNumber)
+            this.notifyObservers()
+        }
+    }
+
+    /**
+     * @param {number} rowNumber
+     */
+    cloneRow(rowNumber) {
+        let row = this._getOrCreateRow(rowNumber)
+        let maxRowNumber = this.rows.reduce((max, row) => Math.max(max, row.row), 0)
+        let newRowNumber = maxRowNumber + 1
+
+        let copy = structuredClone(row)
+        let newRow = new Piece(newRowNumber)
+        newRow.quantity = copy.quantity
+        newRow.height = copy.height
+        newRow.base = copy.base
+        newRow.comments = copy.comments
+        newRow.grain = copy.grain
+        newRow.edgeBandings = copy.edgeBandings
+
+        this.rows.push(newRow)
+
+        this.notifyObservers()
+    }
+
+    /**
+     * @param {string} side
+     */
+    updateSide(side) {
+        let currentSideBanding = this.selectedPiece.edgeBandings[side]
+        let newSideBanding;
+        switch (currentSideBanding) {
+            case EdgeBanding.FINO:
+                newSideBanding = EdgeBanding.GRUESO;
+                break
+            case EdgeBanding.GRUESO:
+                newSideBanding = ''
+                break
+            default:
+                newSideBanding = EdgeBanding.FINO
+        }
+        console.log(this.selectedPiece.row, newSideBanding, side)
+        this.setBandingForEdgeInRow(newSideBanding, side, this.selectedPiece.row)
+    }
+
+    isValidOrder() {
+        let isValidNID
+        try {
+            isValidNID = !isNaN(parseInt(this.customerNID.replace('.', '')))
+        } catch (e) {
+            isValidNID = false
+        }
+        const isProjectNameValid = typeof this.projectName === 'string' &&
+            this.projectName.length >= 1 &&
+            this.projectName.length <= 100;
+        const areAllRowsValid = this.rows.every(row => row.isValid());
+
+        return isValidNID && isProjectNameValid && areAllRowsValid;
+    }
+
+    _getOrCreateRow(rowNumber) {
+        let row = this.rows.find(r => r.row === rowNumber);
+        if (!row) {
+            row = new Piece(rowNumber)
+            this.rows.push(row)
+        }
+        return row
+    }
+
+
+}

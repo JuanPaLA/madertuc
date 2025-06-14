@@ -1,0 +1,171 @@
+.panel-content {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    display: flex;
+    justify-content: space-evenly;
+}
+
+.project-card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    padding: 24px;
+    margin-bottom: 32px;
+    border-radius: 8px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+}
+
+.card-section {
+    background-color: #fffaf3;
+    border: 1px solid #e0d6c3;
+    padding: 20px;
+    margin-bottom: 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.request-table th,
+.request-table td {
+    border: 1px solid #ddd;
+    padding: 8px 10px;
+    text-align: center;
+}
+
+.request-table th {
+    background-color: #f0e4d7;
+    font-weight: 600;
+}
+
+.result-list {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    padding-top: 10px;
+}
+
+.optimized-board {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 20px;
+}
+
+.optimized-board-canvas {
+    border: 1px solid #ccc;
+    width: 300px;
+    height: auto;
+    background-color: white;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.optimized-board-list {
+    flex: 1;
+    min-width: 180px;
+}
+
+.optimized-board.project-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.optimized-board-content {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 20px;
+}
+
+.optimized-board-canvas {
+    border: 1px solid #ccc;
+    background-color: white;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    width: 300px;
+    height: auto;
+    flex-shrink: 0;
+}
+
+.optimized-board-list {
+    min-width: 180px;
+    flex: 1;
+}
+
+.used-table {
+
+}
+
+.used {
+    list-style: none !important;
+}
+
+.used li {
+    display: flex;
+    align-items: center;
+    font-size: larger;
+}
+
+
+.edge-box {
+    width: 25px;
+    height: 25px;
+    display: inline-block;
+    position: relative;
+    margin: 10px;
+    background-color: #f5f5f5;
+}
+
+/* Edge styles */
+.edge-top-grueso {
+    border-top: 4px solid red;
+}
+
+.edge-bottom-grueso {
+    border-bottom: 4px solid red;
+}
+
+.edge-left-grueso {
+    border-left: 4px solid red;
+}
+
+.edge-right-grueso {
+    border-right: 4px solid red;
+}
+
+.edge-top-fino {
+    border-top: 2px solid blue;
+}
+
+.edge-bottom-fino {
+    border-bottom: 2px solid blue;
+}
+
+.edge-left-fino {
+    border-left: 2px solid blue;
+}
+
+.edge-right-fino {
+    border-right: 2px solid blue;
+}
+
+/* No edge styling (can add a subtle gray border to show the edge position) */
+.edge-top-none, .edge-bottom-none, .edge-left-none, .edge-right-none {
+    /* You could add a subtle indicator or leave empty */
+    /* border: 1px dashed #ccc; */
+}
+
+/*
+@media print {
+    #pdf-container {
+        display: block !important;
+    }
+
+    button, nav, .non-printable {
+        display: none !important;
+    }
+
+    html, body {
+        margin: 0;
+        padding: 0;
+        background: white;
+    }
+}
+*/
