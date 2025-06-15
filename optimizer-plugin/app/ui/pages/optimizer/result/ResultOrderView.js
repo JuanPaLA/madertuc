@@ -23,6 +23,8 @@ class ResultOrderView extends DefaultView {
             svgContainer: jQuery('#svg-container'),
         }
 
+        this.pdfRenderer = new PDFRendererView()
+
         this.#setupListeners()
     }
 
@@ -41,83 +43,15 @@ class ResultOrderView extends DefaultView {
     /**
      * @param {ResultOrderViewModel} model
      */
-    /**
-     * @param {ResultOrderViewModel} model
-     */
     renderDownloadButton(model) {
         const $button = jQuery('<button>')
             .text('Download PDF')
             .on('click', () => {
-                // Create the HTML content for printing
-                let printContent = `
-                <!DOCTYPE html>
-                <html>
-                <head>
-                    <title>Optimization Results</title>
-                    <style>
-                        body { 
-                            font-family: Arial, sans-serif; 
-                            margin: 0; 
-                            padding: 0; 
-                            background: white; 
-                        }
-                        .page { 
-                            width: 100%;
-                            min-height: 100vh;
-                            padding: 20mm;
-                            box-sizing: border-box;
-                            page-break-after: always;
-                            display: flex;
-                            flex-direction: column;
-                        }
-                        .page:last-child {
-                            page-break-after: auto;
-                        }
-                        .svg-panel { 
-                            flex: 1;
-                            display: flex;
-                            flex-direction: column;
-                        }
-                        .svg-panel h3 { 
-                            margin: 0 0 15px 0; 
-                            font-size: 18px; 
-                            text-align: center; 
-                        }
-                        .svg-panel svg {
-                            max-width: 100%;
-                            height: auto;
-                        }
-                        @media print {
-                            body { margin: 0; padding: 0; }
-                            .page { padding: 10mm; }
-                        }
-                    </style>
-                </head>
-                <body>
-            `;
-
-                Object.entries(model.optimization.render).forEach(([panelId, svgContent]) => {
-                    printContent += `
-                    <div class="page">
-                        <div class="svg-panel">
-                            <h3>Panel ${panelId}</h3>
-                            ${svgContent}
-                        </div>
-                    </div>
-                `;
-                });
-
-                printContent += `
-                </body>
-                </html>
-            `;
-
-                // Open new window and print
+                const printContent = this.pdfRenderer.render(model);
                 const printWindow = window.open('', '_blank');
                 printWindow.document.write(printContent);
                 printWindow.document.close();
 
-                // Wait for content to load, then print
                 printWindow.onload = () => {
                     printWindow.print();
                     printWindow.close();

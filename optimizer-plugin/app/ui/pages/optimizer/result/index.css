@@ -152,20 +152,57 @@
     /* border: 1px dashed #ccc; */
 }
 
-/*
 @media print {
-    #pdf-container {
-        display: block !important;
+    @page {
+        margin: 0;
     }
 
-    button, nav, .non-printable {
-        display: none !important;
-    }
-
-    html, body {
+    body {
         margin: 0;
         padding: 0;
+        font-family: Arial, sans-serif;
         background: white;
+        box-sizing: border-box;
     }
+
+    table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 14px;
+    }
+
+    td, th {
+        border: 1px solid #000;
+        padding: 4px;
+    }
+
+    .page {
+        width: 100%;
+        min-height: 100vh;
+        box-sizing: border-box;
+        page-break-after: always;
+    }
+
+    .page:last-child {
+        page-break-after: auto;
+    }
+
+    .svg-panel {
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    .svg-panel h3 {
+        font-size: 18px;
+        text-align: center;
+        margin: 12px 0;
+    }
+
+    .svg-panel svg {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        margin: 0 auto;
+    }
+
 }
-*/
