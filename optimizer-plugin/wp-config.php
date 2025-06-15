@@ -31,7 +31,7 @@ define( 'DB_CHARSET', 'utf8mb4' );
 define( 'DB_COLLATE', '' );
 
 define('ENVIRONMENT', 'DEVELOPMENT');
-define('PUBLIC_URL', 'http://localhost/madertuc');
+define('PUBLIC_URL', 'http://localhost:8080');
 
 /**#@+
  * Authentication unique keys and salts.
