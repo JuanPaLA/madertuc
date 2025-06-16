@@ -15,15 +15,8 @@ use OPTIMIZER\Api\adapters\OrderController;
 use OPTIMIZER\Api\core\Core;
 use OPTIMIZER\Api\core\orders\app\useCases\searchOrdersData\SearchOrdersDataRequest;
 
-// register_activation_hook(__FILE__, 'optimizer_run_migrations');
-
 function add_order_id_query_var( $vars ) {
     $vars[] = 'order_id';
-    return $vars;
-}
-
-function add_optimizer_query_vars($vars) {
-    $vars[] = 'optimizer_action';
     return $vars;
 }
 

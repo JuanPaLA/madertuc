@@ -21,6 +21,7 @@ class ResultOrderView extends DefaultView {
             requestList: jQuery('#request-list'),
             resultList: jQuery('#optimized-pieces'),
             svgContainer: jQuery('#svg-container'),
+            headerPrintButton: jQuery('#header-print-button')
         }
 
         this.pdfRenderer = new PDFRendererView()
@@ -37,30 +38,36 @@ class ResultOrderView extends DefaultView {
         this.renderOptimizationResults(model.optimization)
         this.renderOptimizationCuts(model.optimization, model.order.rows)
         this.setLoader(model.isLoading)
-        this.renderDownloadButton(model)
+        this.renderPrintButton(model)
+    }
+
+    /**
+     * Triggers the PDF download/print logic
+     * @param {ResultOrderViewModel} model
+     */
+    #triggerPDFDownload(model) {
+        const printContent = this.pdfRenderer.render(model);
+        const printWindow = window.open('', '_blank');
+        printWindow.document.write(printContent);
+        printWindow.document.close();
+
+        printWindow.onload = () => {
+            printWindow.print();
+            printWindow.close();
+        };
     }
 
     /**
      * @param {ResultOrderViewModel} model
      */
-    renderDownloadButton(model) {
+    renderPrintButton(model) {
         const $button = jQuery('<button>')
-            .text('Download PDF')
-            .on('click', () => {
-                const printContent = this.pdfRenderer.render(model);
-                const printWindow = window.open('', '_blank');
-                printWindow.document.write(printContent);
-                printWindow.document.close();
+            .text('Imprimir Orden de trabajo')
+            .on('click', () => this.#triggerPDFDownload(model));
 
-                printWindow.onload = () => {
-                    printWindow.print();
-                    printWindow.close();
-                };
-            });
-
+        this._printButton = $button; // store for reuse
         this.nodes.resultList.append($button);
     }
-
 
     /**
      *
@@ -215,8 +222,6 @@ class ResultOrderView extends DefaultView {
         });
     }
 
-
-
     /**
      * Returns a jQuery-compatible class string for edge visualization
      * @param {Piece} piece - The piece object
@@ -237,9 +242,13 @@ class ResultOrderView extends DefaultView {
         return classes;
     }
 
-
+    #handlePrintButton() {
+        if (this._printButton) {
+            this._printButton.trigger('click');
+        }
+    }
 
     #setupListeners() {
-
+        this.nodes.headerPrintButton.on('click', this.#handlePrintButton.bind(this))
     }
 }

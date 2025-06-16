@@ -4,6 +4,9 @@
 
 <div class="page-content order-detail">
     <main class="container">
+        <div style="display:flex; justify-content: flex-end; margin: 10px 0;">
+            <button id="header-print-button">🖨️ Imprimir Orden de trabajo</button>
+        </div>
         <!-- Order Details -->
         <section id="order-details" class="card-section">
             <h2>Detalles del Pedido</h2>

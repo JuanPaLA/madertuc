@@ -1,9 +1,7 @@
 console.log('PDFRendererView')
 
 class PDFRendererView {
-    constructor() {
-        console.log('CONCHA DE SU ADRE')
-    }
+    constructor() { }
 
     /**
      *
@@ -26,10 +24,11 @@ class PDFRendererView {
 
         return `
             <!DOCTYPE html>
-            <html>
+            <html lang="es">
             <head>
                 <title>Optimization Results</title>
                 <style>
+                    @page { margin: 0; }
                     body { font-family: Arial, sans-serif; background: white; margin: 0; padding: 0; }
                     table { border-collapse: collapse; width: 100%; font-size: 14px; }
                     td, th { border: 1px solid #000; padding: 4px; }
