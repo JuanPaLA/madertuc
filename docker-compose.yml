@@ -2,6 +2,8 @@ version: '3.8'
 
 services:
   wordpress:
+    env_file:
+      - .env
     build:
       context: .
       dockerfile: wordpress.Dockerfile
@@ -9,15 +11,16 @@ services:
     ports:
       - "8080:80"
     environment:
-      WORDPRESS_DB_HOST: db:3306
-      WORDPRESS_DB_USER: wpuser
-      WORDPRESS_DB_PASSWORD: wppass
-      WORDPRESS_DB_NAME: wpdb
+      - WORDPRESS_DB_HOST=db:3306
+      - WORDPRESS_DB_USER=wpuser
+      - WORDPRESS_DB_PASSWORD=wppass
+      - WORDPRESS_DB_NAME=wpdb
+      - ENVIRONMENT
     volumes:
-      # Remove plugin bind-mount; now it's baked into image
       - ./optimizer-plugin/wp-config.php:/var/www/html/wp-config.php
     depends_on:
       - db
+
 
   db:
     image: mysql:5.7

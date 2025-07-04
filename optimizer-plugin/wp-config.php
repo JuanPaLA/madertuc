@@ -30,8 +30,12 @@ define( 'DB_CHARSET', 'utf8mb4' );
 /** The database collate type. Don't change this if in doubt. */
 define( 'DB_COLLATE', '' );
 
-define('ENVIRONMENT', 'DEVELOPMENT');
-define('PUBLIC_URL', 'http://localhost:8080');
+define('ENVIRONMENT', getenv('ENVIRONMENT') ?: 'PRODUCTION');
+
+define('PUBLIC_URL', ENVIRONMENT === 'DEVELOPMENT'
+	? 'http://localhost:8080'
+	: 'http://3.89.24.134:8080/');
+
 
 /**#@+
  * Authentication unique keys and salts.
