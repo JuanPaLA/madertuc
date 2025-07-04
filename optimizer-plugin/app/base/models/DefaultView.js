@@ -7,7 +7,8 @@ class DefaultView {
      * @param {
      * CreateOrderViewModel |
      * ResultOrderViewModel |
-     * ResultsOrderViewModel
+     * ResultsOrderViewModel |
+     * EditOrderViewModel
      * } model
      */
     update(model) { }

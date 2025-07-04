@@ -70,7 +70,6 @@ class ResultOrderView extends DefaultView {
     }
 
     /**
-     *
      * @param {Order} order
      */
     renderProjectDetails(order) {

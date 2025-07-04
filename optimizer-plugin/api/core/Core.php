@@ -18,8 +18,8 @@ use OPTIMIZER\Migrations\MigrationRunner;
 
 class Core {
     private Orders $orders;
-    private Optimizer $optimizer;
     private Optimizations $optimizations;
+    private Optimizer $optimizer;
     public readonly OrderRender $pdfService;
     public PHPOfficeOrderReader $orderReader;
 	private MigrationRunner $migration_runner;

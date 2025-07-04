@@ -4,8 +4,17 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="d0d145ea-6a71-42bb-bec6-9028df6bd18e" name="Changes" comment="add header and svg panel for each pdf page result printing">
+    <list default="true" id="d0d145ea-6a71-42bb-bec6-9028df6bd18e" name="Changes" comment="Custom NAV are inyected from DefaultView object">
+      <change afterPath="$PROJECT_DIR$/optimizer-plugin/app/ui/pages/optimizer/edit/EditOrderPresenter.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/optimizer-plugin/app/ui/pages/optimizer/edit/EditOrderVIew.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/optimizer-plugin/app/ui/pages/optimizer/edit/EditOrderViewModel.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/optimizer-plugin/app/ui/pages/optimizer/edit/index.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/madertuc-optimizer.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/madertuc-optimizer.iml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/optimizer-plugin/api/core/Core.php" beforeDir="false" afterPath="$PROJECT_DIR$/optimizer-plugin/api/core/Core.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/optimizer-plugin/app/base/models/DefaultView.js" beforeDir="false" afterPath="$PROJECT_DIR$/optimizer-plugin/app/base/models/DefaultView.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/optimizer-plugin/app/ui/pages/optimizer/result/ResultOrderView.js" beforeDir="false" afterPath="$PROJECT_DIR$/optimizer-plugin/app/ui/pages/optimizer/result/ResultOrderView.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/optimizer-plugin/optimizer.php" beforeDir="false" afterPath="$PROJECT_DIR$/optimizer-plugin/optimizer.php" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/optimizer-plugin/wp-config.php" beforeDir="false" afterPath="$PROJECT_DIR$/optimizer-plugin/wp-config.php" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -80,8 +89,14 @@
       <path value="$PROJECT_DIR$/../../xampp/htdocs/wordpress" />
     </include_path>
   </component>
+  <component name="ProjectColorInfo">{
+  &quot;customColor&quot;: &quot;&quot;,
+  &quot;associatedIndex&quot;: 2
+}</component>
   <component name="ProjectId" id="2yVjgjOgCO8YxRbZODfwUAGoq79" />
-  <component name="ProjectLevelVcsManager" settingsEditedManually="true" />
+  <component name="ProjectLevelVcsManager" settingsEditedManually="true">
+    <ConfirmationsSetting value="2" id="Add" />
+  </component>
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
@@ -90,6 +105,7 @@
   <component name="PropertiesComponent">{
   &quot;keyToString&quot;: {
     &quot;Docker.docker-compose.yml: Compose Deployment.executor&quot;: &quot;Run&quot;,
+    &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
     &quot;WebServerToolWindowFactoryState&quot;: &quot;true&quot;,
     &quot;git-widget-placeholder&quot;: &quot;main&quot;,
@@ -131,6 +147,13 @@
       </list>
     </recent_temporary>
   </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-python-sdk-5a2391486177-2887949eec09-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-233.13763.11" />
+      </set>
+    </attachedChunks>
+  </component>
   <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
@@ -140,6 +163,15 @@
       <option name="presentableId" value="Default" />
       <updated>1749926747948</updated>
       <workItem from="1749926748932" duration="12557000" />
+      <workItem from="1749998868869" duration="1222000" />
+      <workItem from="1750101779419" duration="3008000" />
+      <workItem from="1750169806225" duration="39000" />
+      <workItem from="1750200383569" duration="1943000" />
+      <workItem from="1750517877236" duration="1836000" />
+      <workItem from="1750980542397" duration="827000" />
+      <workItem from="1751067248500" duration="7839000" />
+      <workItem from="1751418874690" duration="1208000" />
+      <workItem from="1751488670348" duration="3898000" />
     </task>
     <task id="LOCAL-00001" summary="first commit">
       <option name="closed" value="true" />
@@ -165,7 +197,15 @@
       <option name="project" value="LOCAL" />
       <updated>1749960082537</updated>
     </task>
-    <option name="localTasksCounter" value="4" />
+    <task id="LOCAL-00004" summary="printing logic and ui enhanced in order result page">
+      <option name="closed" value="true" />
+      <created>1750102666641</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1750102666641</updated>
+    </task>
+    <option name="localTasksCounter" value="5" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -175,7 +215,9 @@
     <MESSAGE value="first commit" />
     <MESSAGE value="wordpress setup to include a composer instruction on mounting" />
     <MESSAGE value="add header and svg panel for each pdf page result printing" />
-    <option name="LAST_COMMIT_MESSAGE" value="add header and svg panel for each pdf page result printing" />
+    <MESSAGE value="printing logic and ui enhanced in order result page" />
+    <MESSAGE value="Custom NAV are inyected from DefaultView object" />
+    <option name="LAST_COMMIT_MESSAGE" value="Custom NAV are inyected from DefaultView object" />
   </component>
   <component name="WordPressConfiguration" enabled="true">
     <wordpressPath>C:\xampp\htdocs\wordpress</wordpressPath>
