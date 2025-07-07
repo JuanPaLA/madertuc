@@ -16,7 +16,7 @@ class OpCutOptimizer(Optimizer):
             params = Params(cut_width=0.3, items=items, min_initial_usage=True, panels=panels)
 
             try:
-                result = calculate(Method.FORWARD_GREEDY_NATIVE, params=params)
+                result = calculate(Method.FORWARD_GREEDY, params=params)
                 return result
             except common.UnresolvableError:
                 # Continue to next attempt with more panels
