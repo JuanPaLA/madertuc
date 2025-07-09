@@ -27,5 +27,8 @@ EXPOSE 4000
 
 ENV PYTHONPATH=/app
 
-CMD ["python", "api/http/HttpMain.py"]
+ENV FLASK_APP=api/http/HttpMain.py
+
+CMD ["flask", "run", "--host=0.0.0.0", "--port=4000", "--reload"]
+
 
