@@ -87,7 +87,7 @@ class ResultsOrderView extends DefaultView {
                     <td>${order.projectName}</td>
                     <td>${order.customerName}</td>
                     <td>${this.#formatDate(order.createdAt)}</td>                    
-                    <td>
+                    <td style="display: flex; justify-content: space-evenly;">
                         <a href="/optimizer/result/?order_id=${order.id}" target="_blank" class="btn btn-sm">
                             <span style="color:red;">🔍</span>                            
                         </a>                       

@@ -12,4 +12,6 @@ interface Optimizations {
      * @return Optimization
      */
     public function getByOrderId(int $orderId, array $cutItems): Optimization;
+
+	public function delete( int $orderId );
 }
