@@ -25,13 +25,13 @@ class DefaultView {
      * @param {string} [options.submitText] - Text for submit button.
      */
     showModal({header, body, onCancel, onSubmit, cancelText = "Cancel", submitText = "Confirm"}) {
-        const $modal = $(`
+        const $modal = jQuery(`
             <div class="modal-backdrop" style="position:fixed; top:0;left:0;width:100vw;height:100vh;background:rgba(0,0,0,0.4);z-index:9999;display:flex;align-items:center;justify-content:center;">
                 <div class="modal-dialog" style="background:#fff;border-radius:8px;max-width:400px;padding:2em;box-shadow:0 4px 24px #0002;min-width:300px;">
                     <div class="modal-header" style="font-weight:bold;font-size:1.2em;margin-bottom:1em;">${header}</div>
                     <div class="modal-body" style="margin-bottom:2em;">${body}</div>
                     <div class="modal-footer" style="display:flex;justify-content:flex-end;gap:1em;">
-                        <button onclick="$('#default-modal-container').empty()">Cancel</button>
+                        <button onclick="jQuery('#default-modal-container').empty()">Cancel</button>
                         <button type="button" class="btn-submit">${submitText}</button>
                     </div>
                 </div>
@@ -56,7 +56,7 @@ class DefaultView {
             }
         });
 
-        $('#default-modal-container').empty().append($modal);
+        jQuery('#default-modal-container').empty().append($modal);
     }
 
     /**
@@ -119,8 +119,8 @@ class DefaultView {
     }
 
     #ensureModalContainer() {
-        if ($('#default-modal-container').length === 0) {
-            $('body').append('<div id="default-modal-container"></div>');
+        if (jQuery('#default-modal-container').length === 0) {
+            jQuery('body').append('<div id="default-modal-container"></div>');
         }
     }
 
