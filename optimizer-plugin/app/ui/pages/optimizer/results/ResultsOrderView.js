@@ -88,7 +88,12 @@ class ResultsOrderView extends DefaultView {
                     <td>${order.customerName}</td>
                     <td>${this.#formatDate(order.createdAt)}</td>                    
                     <td>
-                        <a href="/optimizer/result/?order_id=${order.id}" target="_blank" class="btn btn-sm">Ver</a>                       
+                        <a href="/optimizer/result/?order_id=${order.id}" target="_blank" class="btn btn-sm">
+                            <span style="color:red;">🔍</span>                            
+                        </a>                       
+                        <a class="delete-button" data-order-id="${order.id}" href="#" target="_blank" class="btn btn-sm" onclick="${this.#handleDeleteClick.bind(this)}">
+                            <span style="color:red;">🗑️</span>                            
+                        </a>                       
                     </td>
                 </tr>
             `)
@@ -96,6 +101,23 @@ class ResultsOrderView extends DefaultView {
             this.nodes.results.append(row)
         })
     }
+
+    async #handleDeleteClick(event) {
+        event.preventDefault();
+        const orderId = $(event.currentTarget).data('order-id');
+        this.showModal({
+            header: 'Confirmar Eliminación de orden',
+            body: `Vas a proceder eliminando orden <b>#${orderId}</b>?`,
+            onCancel: () => { /* Optionally do something on cancel */ },
+            onSubmit: async () => {
+                await this.presenter.deleteOrder(orderId);
+            },
+            cancelText: 'No, cancel',
+            submitText: 'Yes, delete'
+        });
+    }
+
+
 
     /**
      * @param {Date|string} date
@@ -139,5 +161,6 @@ class ResultsOrderView extends DefaultView {
         this.nodes.prev.on('click', this.#handlePreviousPage.bind(this))
         this.nodes.filter.on('input', this.#handleFilterInput.bind(this))
         this.nodes.orderSortingDirection.on('click', this.#handleSortingDirectionChange.bind(this))
+        $(document).on('click', '.delete-button', this.#handleDeleteClick.bind(this))
     }
 }

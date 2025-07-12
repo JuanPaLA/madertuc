@@ -145,8 +145,6 @@ class CreateOrderView extends DefaultView {
             `;
             this.nodes.list.append(rowHtml)
         });
-
-        //this.nodes.fileUploadBtn.attr('tabindex', tabIndexCounter++);
     }
 
     /**

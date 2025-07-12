@@ -17,11 +17,43 @@ class OrderController {
 
     public function init(): void {
         add_action( 'wp_ajax_create_order', [$this, 'handleCreateOrder']);
+        add_action( 'wp_ajax_delete_order', [$this, 'handleDeleteOrder']);
         add_action( 'wp_ajax_search_orders', [$this, 'handleSearchOrders']);
-        add_action( 'wp_ajax_generate_order_pdf', [$this, 'handleGenerateOrderPDF']);
         add_action( 'wp_ajax_upload_order_file', [ $this, 'handleUploadOrderFile' ] );
         add_action( 'wp_ajax_nopriv_upload_order_file', [ $this, 'handleUploadOrderFile' ] );
     }
+
+	public function handleDeleteOrder(): void {
+		try {
+			$payload = $_POST['payload'] ?? null;
+
+			// If payload is a JSON string, decode it first:
+			if (is_string($payload)) {
+				$payload = json_decode($payload, true);
+			}
+
+			$orderId = $payload['order_id'] ?? null;
+
+			if (!$orderId) {
+				throw new \Exception("Missing order_id");
+			}
+
+			$this->core->deleteOrder()->execute($orderId);
+
+			wp_send_json_success([ 'success' => true]);
+			exit;
+		} catch (\RuntimeException $e) {
+			wp_send_json_error(
+				["message" => "Problema al ejecutar optimización. Considere reducir carga del pedido."],
+				500,
+			);
+		} catch (\Exception $e) {
+			wp_send_json_error(
+				["message" => "parameter error {$e->getMessage()}"],
+				403,
+			);
+		}
+	}
 
     public function handleUploadOrderFile(): void {
         try {
@@ -73,7 +105,6 @@ class OrderController {
         }
     }
 
-
     public function handleSearchOrders(  ): void {
         if ( ! isset( $_POST['pagination'])) {
             wp_send_json_error(
@@ -113,31 +144,6 @@ class OrderController {
         }
     }
 
-    public function handleGenerateOrderPDF(): void {
-        try {
-            $orderId = $_GET['order_id'] ?? null;
-            if (!$orderId) {
-                throw new \Exception("Missing order_id");
-            }
-
-            $orderData = $this->core->getOrderData()->execute($orderId);
-            $order = $orderData->order;
-            $optimization = $orderData->optimization;
-
-            $pdfRenderer = $this->core->pdfService;
-            $pdfContent = $pdfRenderer->generate($order, $optimization); // returns string
-
-            header('Content-Type: application/pdf');
-            header('Content-Disposition: inline; filename="order_' . $order->getId() . '.pdf"');
-            header('Content-Length: ' . strlen($pdfContent));
-            echo $pdfContent;
-            exit;
-
-        } catch (\Throwable $e) {
-            wp_send_json_error(['message' => 'PDF generation failed: ' . $e->getMessage()], 500);
-        }
-    }
-
     public function handleCreateOrder(): void {
         try {
             $payload = $_POST['payload'] ?? null;
@@ -148,19 +154,6 @@ class OrderController {
             $oderDto = OrderDto::fromArray($payload);
 
             $response = $this->core->createOrder()->execute(new CreateOrderRequest($oderDto, $projectConfig));
-
-            // Save PDF temporarily
-            /*$tempFilePath = sys_get_temp_dir() . "/order_{$response->optimization->orderId}_" . uniqid() . ".pdf";*/
-            /*file_put_contents($tempFilePath, base64_decode($response->pdfBase64));*/
-
-            // Send file to browser
-            /*header('Content-Type: application/pdf');
-            header('Content-Disposition: inline; filename="order_' . $response->optimization->orderId . '.pdf"');
-            header('Content-Length: ' . filesize($tempFilePath));
-            readfile($tempFilePath);*/
-
-            // Delete the temporary file
-            /*unlink($tempFilePath);*/
 
             wp_send_json_success([
                 'id' => $response->optimization->orderId

@@ -1,14 +1,8 @@
 console.log('HTTP ORDER SERVICE')
 
 class HttpOrderService extends OrderService {
-    #endpoint;
-    #action;
 
-    constructor() {
-        super()
-        this.#endpoint = optimizer_params.ajax_url
-        this.#action =  'create_order'
-    }
+    constructor() { super() }
 
     /**
      * @param {CreateOrderViewModel} model
@@ -16,19 +10,51 @@ class HttpOrderService extends OrderService {
      */
     async create(model) {
         const payload = this.#toRequest(model)
-
+        const action = 'create_order'
+        const endpoint = ubix_params.ajax_url
+        console.log(endpoint)
+        console.log(payload)
         const data = {
-            action: this.#action,
+            action: action,
             payload: payload
         }
 
         return new Promise((resolve, reject) => {
-            let self = this
             jQuery.ajax({
-                url: self.#endpoint,
+                url: endpoint,
                 method: 'POST',
                 data: data,
-                action: self.#action,
+                action: action,
+                success: function(response) {
+                    resolve(response)
+                },
+                error: function(xhr, status, error) {
+                    reject({ status, error, response: xhr.responseText })
+                }
+            })
+        })
+    }
+
+    /**
+     * @param {number} orderId
+     * @returns {Promise<object>}
+     */
+    async delete(orderId) {
+        const payload = { order_id : orderId }
+        let endpoint  =  ubix_params.ajax_url
+        let action  =  'delete_order'
+
+        const data = {
+            action: action,
+            payload: payload
+        }
+
+        return new Promise((resolve, reject) => {
+            jQuery.ajax({
+                url: endpoint,
+                method: 'POST',
+                data: data,
+                action: action,
                 success: function(response) {
                     resolve(response)
                 },
@@ -41,7 +67,6 @@ class HttpOrderService extends OrderService {
 
 
     /**
-     *
      * @param {CreateOrderViewModel} model
      */
     #toRequest(model) {
@@ -58,5 +83,4 @@ class HttpOrderService extends OrderService {
             }
         }
     }
-
 }

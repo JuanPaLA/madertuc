@@ -146,6 +146,7 @@ class OptimizerPlugin {
             $this->registerAndEnqueueScript('core', 'app/core/Core.js');
             $this->registerAndEnqueueScript('order-service', 'app/core/models/OrderService.js');
             $this->registerAndEnqueueScript('http-order-service', 'app/core/infra/HttpOrderService.js');
+	        $this->registerAndEnqueueScript('delete-order-use-case', 'app/core/app/DeleteOrder.js');
 
             $this->registerAndEnqueueScript('default-view', 'app/base/models/DefaultView.js');
             $this->registerAndEnqueueScript('default-view-model', 'app/base/models/DefaultViewModel.js');
@@ -180,7 +181,7 @@ class OptimizerPlugin {
 
             $orders_data = $this->core->searchOrdersData()->execute(request: new SearchOrdersDataRequest(limit: 100, offset: 0, sorting_direction: 'DESC'));
 
-            wp_localize_script('optimizer-results-presenter', 'results_params', [
+            wp_localize_script('optimizer-results-presenter', 'ubix_params', [
                 'nonce' => wp_create_nonce('optimizer-results-presenter'),
                 'user_id' => get_current_user_id(),
                 'ajax_url' => admin_url('admin-ajax.php'),
@@ -232,7 +233,7 @@ class OptimizerPlugin {
                 true
             );
 
-            wp_localize_script('optimizer-create-presenter', 'optimizer_params', [
+            wp_localize_script('optimizer-create-presenter', 'ubix_params', [
                 'nonce' => wp_create_nonce('optimizer-create-presenter'),
                 'user_id' => get_current_user_id(),
                 'ajax_url' => admin_url('admin-ajax.php'),
@@ -289,7 +290,7 @@ class OptimizerPlugin {
 			$order_id = get_query_var('order_id');
 			$orderData = $this->core->getOrderData()->execute($order_id);
 
-			wp_localize_script('optimizer-edit-order-presenter', 'optimizer_params', [
+			wp_localize_script('optimizer-edit-order-presenter', 'ubix_params', [
 				'nonce' => wp_create_nonce('optimizer-edit-order-presenter'),
 				'user_id' => get_current_user_id(),
 				'ajax_url' => admin_url('admin-ajax.php'),
@@ -349,7 +350,7 @@ class OptimizerPlugin {
                 true
             );
 
-            wp_localize_script('optimizer-result-presenter', 'params', [
+            wp_localize_script('optimizer-result-presenter', 'ubix_params', [
                 'nonce' => wp_create_nonce('optimizer-result-presenter'),
                 'user_id' => get_current_user_id(),
                 'ajax_url' => admin_url('admin-ajax.php'),

@@ -3,12 +3,15 @@ console.log('ResultsOrderPresenter')
 class ResultsOrderPresenter {
     view;
     #model;
+    #core;
     /**
+     * @param {Core} core
      * @param {Order[]} orders
      * @param {Pagination} pagination
      * @param {number} totalCount
      */
-    constructor(orders, pagination, totalCount) {
+    constructor(core, orders, pagination, totalCount) {
+        this.#core = core
         this.view = new ResultsOrderView(this)
         this.#model = new ResultsOrderViewModel(this.view, orders, pagination, totalCount)
 
@@ -39,6 +42,24 @@ class ResultsOrderPresenter {
     async updateSortingDirection() {
         this.#model.updateSortingDirection()
         await this.fetch()
+    }
+
+    /**
+     *
+     * @param {number} orderId
+     * @return {Promise<void>}
+     */
+    async deleteOrder(orderId) {
+        try {
+            this.#model.setLoading(true)
+            await this.#core.deleteOrder().execute(orderId)
+        } catch (e) {
+            this.#model.setLoading(false)
+            alert(e)
+        } finally {
+            this.#model.setLoading(false)
+            await this.fetch()
+        }
     }
 
     /**

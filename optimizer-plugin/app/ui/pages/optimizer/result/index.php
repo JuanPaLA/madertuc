@@ -70,8 +70,8 @@
 <script>
     jQuery(document).ready(function() {
 
-        let order = Order.map(params.order)
-        let optimization = Optimization.map(params.result, params.order.cutItems)
+        let order = Order.map(ubix_params.order)
+        let optimization = Optimization.map(ubix_params.result, ubix_params.order.cutItems)
 
         let presenter = new ResultOrderPresenter(order, optimization)
     });

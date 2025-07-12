@@ -118,4 +118,20 @@ class WPDBOptimizations implements Optimizations {
         );
     }
 
+	public function delete(int $orderId): void {
+		try {
+			$deleted = $this->wpdb->delete(
+				$this->table,
+				[ 'order_id' => $orderId ],
+				[ '%d' ]
+			);
+
+			if ($this->wpdb->last_error) {
+				throw new \Exception("Failed to delete optimization(s): " . $this->wpdb->last_error);
+			}
+		} catch (\Throwable $e) {
+			throw $e;
+		}
+	}
+
 }

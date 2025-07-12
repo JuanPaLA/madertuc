@@ -139,9 +139,9 @@
 
 <script>
     jQuery(document).ready(function() {
-        console.log(optimizer_params)
-        let order = Order.map(optimizer_params.order)
-        let optimization = Optimization.map(optimizer_params.result, optimizer_params.order.cutItems)
+        console.log(ubix_params)
+        let order = Order.map(ubix_params.order)
+        let optimization = Optimization.map(ubix_params.result, ubix_params.order.cutItems)
 
         let core = new Core()
         let presenter = new EditOrderPresenter(core, order, optimization)

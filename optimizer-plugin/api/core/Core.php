@@ -4,6 +4,7 @@ namespace OPTIMIZER\Api\core;
 
 use OPTIMIZER\Api\core\orders\app\services\RemoteOrderPDF;
 use OPTIMIZER\Api\core\orders\app\useCases\createOrder\CreateOrder;
+use OPTIMIZER\Api\core\orders\app\useCases\deleteOrder\DeleteOrder;
 use OPTIMIZER\Api\core\orders\app\useCases\getOrderData\GetOrderData;
 use OPTIMIZER\Api\core\orders\app\useCases\searchOrdersData\SearchOrdersData;
 use OPTIMIZER\Api\core\orders\domain\Optimizations;
@@ -45,4 +46,8 @@ class Core {
     public function searchOrdersData(): SearchOrdersData {
         return new SearchOrdersData();
     }
+
+	public function deleteOrder(): DeleteOrder {
+		return new DeleteOrder(orders: $this->orders, optimizations: $this->optimizations);
+	}
 }

@@ -1,4 +1,6 @@
-<?php ?>
+<?php
+
+?>
 
 <script type="text/javascript">
     const $ = jQuery
@@ -53,14 +55,14 @@
 
 <script type="text/javascript">
     jQuery(document).ready(function() {
-        console.log(results_params)
-        let orders = Order.mapList(results_params.orders)
-        let pagination_ = results_params.pagination
+        console.log(ubix_params)
+        let orders = Order.mapList(ubix_params.orders)
+        let pagination_ = ubix_params.pagination
 
         let pagination = new Pagination(pagination_.limit, pagination_.offset)
-        let totalCount = results_params.total_count;
+        let totalCount = ubix_params.total_count;
+        let core = new Core()
 
-        let presenter = new ResultsOrderPresenter(orders, pagination, totalCount)
-
+        let presenter = new ResultsOrderPresenter(core, orders, pagination, totalCount)
     })
 </script>

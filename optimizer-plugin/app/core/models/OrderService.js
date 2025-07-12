@@ -7,4 +7,10 @@ class OrderService {
      */
     async create(model) {}
 
+    /**
+     * @param {number} orderId
+     * @returns {Promise<object>}
+     */
+    async delete(orderId) {}
+
 }

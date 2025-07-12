@@ -175,4 +175,37 @@ class WPDBOrders implements Orders {
         );
     }
 
+	public function delete(int $orderId): void {
+		try {
+			$this->wpdb->query('START TRANSACTION');
+
+			// Delete all rows (pieces) belonging to this order
+			$deleted_rows = $this->wpdb->delete(
+				$this->rows_table,
+				[ 'order_id' => $orderId ],
+				[ '%d' ]
+			);
+
+			if ($this->wpdb->last_error) {
+				throw new \Exception("Failed to delete order rows: " . $this->wpdb->last_error);
+			}
+
+			// Delete the order itself
+			$deleted_order = $this->wpdb->delete(
+				$this->order_table,
+				[ 'id' => $orderId ],
+				[ '%d' ]
+			);
+
+			if ($this->wpdb->last_error) {
+				throw new \Exception("Failed to delete order: " . $this->wpdb->last_error);
+			}
+
+			$this->wpdb->query('COMMIT');
+		} catch (\Throwable $e) {
+			$this->wpdb->query('ROLLBACK');
+			throw $e;
+		}
+	}
+
 }

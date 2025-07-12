@@ -9,4 +9,8 @@ class Core {
     createOrder() {
         return new CreateOrder(this.#orderService)
     }
+º
+    deleteOrder() {
+        return new DeleteOrder(this.#orderService)
+    }
 }
