@@ -25,7 +25,7 @@ class SVGGenerator:
             panel_width = panel.width
             panel_height = panel.height
 
-            piece_lookup: Dict[str, Piece] = {p.rowId: p for p in pieces}
+            piece_lookup: Dict[str, Piece] = {p.id: p for p in pieces}
 
             scale_x = DRAW_WIDTH / panel_width
             scale_y = DRAW_HEIGHT / panel_height
@@ -102,7 +102,7 @@ class SVGGenerator:
             'fill': 'none',
             'stroke': color,
             'stroke-width': str(stroke),
-            'data-piece-id': str(piece.rowId),
+            'data-piece-id': str(piece.id),
             'data-used-id': str(used.item.id),
             'data-rotated': str(used.rotate).lower(),
             'class': 'used'

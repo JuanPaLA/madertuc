@@ -3,14 +3,14 @@ console.log('USED')
 class Used {
     /**
      * @constructor
-     * @param {number} itemId
+     * @param {string} itemId
      * @param {string} panelId
      * @param {boolean} rotate
      * @param {number} x
      * @param {number} y
      */
     constructor(itemId, panelId, rotate, x, y) {
-        this.itemId = parseInt(itemId)
+        this.itemId = itemId
         this.panelId = panelId;
         this.rotate = rotate;
         this.x = x;

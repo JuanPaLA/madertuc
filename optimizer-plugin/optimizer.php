@@ -305,13 +305,14 @@ class OptimizerPlugin {
         if (defined('IS_OPTIMIZER_RESULT_PAGE') && IS_OPTIMIZER_RESULT_PAGE) {
             $this->enqueueCommonStyle();
 
+            $this->registerAndEnqueueScript('piece-model', 'app/core/models/Piece.js');
 			$this->registerAndEnqueueScript('pdf-view', 'app/ui/pages/optimizer/result/PDFRendererView.js');
+			$this->registerAndEnqueueScript('panel-detail-view', 'app/ui/pages/optimizer/result/PanelDetailView.js');
 
 			$this->registerAndEnqueueScript('core', 'app/core/Core.js');
 
             $this->registerAndEnqueueScript('default-view', 'app/base/models/DefaultView.js');
             $this->registerAndEnqueueScript('default-view-model', 'app/base/models/DefaultViewModel.js');
-            $this->registerAndEnqueueScript('piece-model', 'app/core/models/Piece.js');
 
             $this->registerAndEnqueueScript('optimization-model', 'app/core/models/Optimization.js');
             $this->registerAndEnqueueScript('order-model', 'app/core/models/Order.js');
@@ -343,7 +344,7 @@ class OptimizerPlugin {
             wp_register_script(
                 'optimizer-result-presenter',
                 plugins_url('app/ui/pages/optimizer/result/ResultOrderPresenter.js', __FILE__),
-                ['jquery', 'pdf-view', 'default-view', 'default-view-model', 'piece-model', 'optimization-model', 'cut-model'],
+                ['jquery', 'piece-model', 'pdf-view', 'default-view', 'default-view-model', 'optimization-model', 'cut-model'],
                 $presenter_version,
                 true
             );

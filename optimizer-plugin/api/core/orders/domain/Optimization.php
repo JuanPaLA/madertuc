@@ -37,7 +37,7 @@ class Optimization {
         // Index cutItems by rowId for quick lookup
         $cutItemsByRowId = [];
         foreach ($cutItems as $cutItem) {
-            $cutItemsByRowId[$cutItem->rowId] = $cutItem;
+            $cutItemsByRowId[$cutItem->id] = $cutItem;
         }
 
         foreach ($this->getUniquePanelIds() as $panelId) {
@@ -47,13 +47,12 @@ class Optimization {
 
             // Count and sum surfaces
             $usedSurface = 0.0;
-            foreach ($usedCuts as $used) {
-                if (isset($cutItemsByRowId[$used->itemId])) {
-                    $cutItem = $cutItemsByRowId[$used->itemId];
-                    $width = $cutItem->can_rotate && $used->rotate ? $cutItem->height : $cutItem->width;
-                    $height = $cutItem->can_rotate && $used->rotate ? $cutItem->width : $cutItem->height;
-                    $usedSurface += $width * $height;
-                }
+	        /** @var Used $used */
+	        foreach ($usedCuts as $used) {
+                $cutItem = $cutItemsByRowId[$used->itemId];
+                $width = $cutItem->can_rotate && $used->rotate ? $cutItem->height : $cutItem->width;
+                $height = $cutItem->can_rotate && $used->rotate ? $cutItem->width : $cutItem->height;
+                $usedSurface += $width * $height;
             }
 
             $unUsedSurface = 0.0;

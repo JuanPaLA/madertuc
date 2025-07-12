@@ -25,6 +25,7 @@ class ResultOrderView extends DefaultView {
         }
 
         this.pdfRenderer = new PDFRendererView()
+        this.panelDetailRenderer = new PanelDetailView()
 
         this.#setupListeners()
     }
@@ -36,7 +37,7 @@ class ResultOrderView extends DefaultView {
         this.renderProjectDetails(model.order)
         this.renderRequestedPieces(model.order.rows)
         this.renderOptimizationResults(model.optimization)
-        this.renderOptimizationCuts(model.optimization, model.order.rows)
+        this.renderPanelDetails(model)
         this.setLoader(model.isLoading)
         this.renderPrintButton(model)
     }
@@ -139,86 +140,10 @@ class ResultOrderView extends DefaultView {
 
     /**
      *
-     * @param {Optimization} optimization
-     * @param {Piece[]} pieces
+     * @param {ResultOrderViewModel} model
      */
-    renderOptimizationCuts(optimization, pieces) {
-        Object.entries(optimization.render).forEach(([panelId, svg]) => {
-            let usedPanels = optimization.used.filter(it => parseInt(it.panelId) === parseInt(panelId));
-            let usedPiecesIds = usedPanels.map(it => it.itemId);
-
-            const countMap = {};
-            for (const num of usedPiecesIds) {
-                countMap[num] = (countMap[num] || 0) + 1;
-            }
-
-            const table = jQuery(`
-            <table class="used-table" border="1" 
-                style="width: 100%; 
-                border-collapse: collapse; 
-                font-family: sans-serif; 
-                font-size: 14px;                
-                "                
-        >
-                <thead>
-                    <tr>
-                        <th style="border-bottom: 1px solid #ccc; padding: 4px;" colspan="">T</th>
-                        <th style="border-bottom: 1px solid #ccc; padding: 4px;" colspan="">Ref.</th>
-                        <th style="border-bottom: 1px solid #ccc; padding: 4px;" colspan="">Cant.</th>
-                        <th style="border-bottom: 1px solid #ccc; padding: 4px;" colspan="">Base</th>
-                        <th style="border-bottom: 1px solid #ccc; padding: 4px;" colspan="">Altura</th>
-                        <th style="border-bottom: 1px solid #ccc; padding: 4px;" colspan="2">Detalle</th>
-                    </tr>
-                </thead>
-                <tbody></tbody>
-            </table>
-        `);
-
-            const tbody = table.find('tbody');
-
-            for (const key in countMap) {
-
-                if (countMap.hasOwnProperty(key)) {
-                    let piece = pieces.find(it => it.row === parseInt(key))
-                    if (!piece) continue;
-
-                    let edgeClasses = this.getEdgeVisualizationClasses(piece);
-                    let visualization = `<div class="${edgeClasses}" ></div>`;
-
-                    tbody.append(`
-                    <tr>
-                        <td>${visualization}</td>
-                        <td>(${key})</td>
-                        <td>${countMap[key]}</td>
-                        <td>${piece.base}</td>
-                        <td>${piece.height}</td>
-                        <td>${piece.comments || ''}</td>
-                    </tr>
-                `);
-                }
-            }
-
-            const container = jQuery(`<div class="used-list"><h3 style="text-align: center; margin-bottom: 40px;">Piezas ubicadas</h3></div>`);
-            container.append(table);
-
-            // Add panel stats
-            const panelStats = optimization.panels.find(p => p.panelId === panelId);
-            if (panelStats) {
-                const statsDiv = jQuery(`
-                    <div style="margin-top: 20px; font-family: sans-serif; font-size: 14px;">
-                        <p><strong>Estadísticas del panel:</strong></p>
-                        <ul style="list-style: none; padding-left: 0;">
-                            <li><strong>Cortes:</strong> ${panelStats.cuts}</li>
-                            <li><strong>% Usado:</strong> ${panelStats.usedSurface.toFixed(2)}%</li>
-                            <li><strong>% No usado:</strong> ${panelStats.unUsedSurface.toFixed(2)}%</li>
-                        </ul>
-                    </div>
-                `);
-                container.append(statsDiv);
-            }
-
-            jQuery(`#panel-content-${panelId}`).append(container);
-        });
+    renderPanelDetails(model) {
+        this.panelDetailRenderer.render(model)
     }
 
     /**

@@ -92,13 +92,4 @@ class PDFRendererView {
             </div>
         `;
     }
-
-    /**
-     *
-     * @param {Optimization} optimization
-     * @param {Order} order
-     */
-    #renderPanelDetails(optimization, order) {
-
-    }
 }

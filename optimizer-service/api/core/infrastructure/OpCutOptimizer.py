@@ -1,28 +1,44 @@
+import json
 from typing import Optional, List
 from opcut import common
 from opcut.calculate import calculate
-from opcut.common import Panel, Params, Method, Result
+from opcut.common import Panel, Params, Method, Result, params_to_json
 from api.core.domain import OptimizationSettings, Piece
 from api.core.domain.Optimizer import Optimizer
 from api.core.infrastructure.ItemFactory import make_items_from_pieces
+
+import logging
+
+logging.basicConfig(level=logging.INFO)  # Or DEBUG, WARNING, etc.
+
 
 
 class OpCutOptimizer(Optimizer):
 
     def calculate(self, settings: OptimizationSettings, pieces: List[Piece]) -> Optional[Result]:
         items = make_items_from_pieces(pieces)
-        for attempt in range(1, 11):  # Try from 1 up to 10 panels
+        print(items)
+        result = None
+        max_panels = 15
+        for attempt in range(1, max_panels):
             panels = [Panel(str(i + 1), width=settings.width, height=settings.height) for i in range(attempt)]
-            params = Params(cut_width=0.3, items=items, min_initial_usage=True, panels=panels)
-
+            params = Params(cut_width=settings.cutting_edge, items=items, min_initial_usage=True, panels=panels)
             try:
-                result = calculate(Method.FORWARD_GREEDY_NATIVE, params=params)
+                result = calculate(method=Method.FORWARD_GREEDY, params=params)
                 return result
             except common.UnresolvableError:
-                # Continue to next attempt with more panels
+                print(f"Attempt {attempt}: UnresolvableError, trying with more panels.")
                 continue
             except Exception as e:
+                if str(e) == "result is done":
+                    print(f"Attempt {attempt}: result is done, trying with more panels.")
+                    print(result)
+                    continue
                 print(f"Unexpected error during calculation: {str(e)}")
                 raise
 
-        raise common.UnresolvableError("Could not resolve with up to 10 panels.")
+        logging.info("result")
+        logging.info(result)
+        if result is None:
+            raise common.UnresolvableError(f"Could not resolve with up to {max_panels} panels.")
+        return result

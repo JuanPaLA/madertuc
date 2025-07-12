@@ -70,11 +70,9 @@
 <script>
     jQuery(document).ready(function() {
 
-        console.log(params)
         let order = Order.map(params.order)
         let optimization = Optimization.map(params.result, params.order.cutItems)
 
         let presenter = new ResultOrderPresenter(order, optimization)
-
     });
 </script>

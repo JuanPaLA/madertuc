@@ -4,13 +4,15 @@ class Cut {
     /**
      * @constructor
      * @param {number} id
+     * @param {string} rowId
      * @param {number} width
      * @param {number} height
      * @param {boolean} canRotate
      * @param {Object[]} borders
      */
-    constructor(id, width, height, canRotate, borders) {
+    constructor(id, rowId, width, height, canRotate, borders) {
         this.id = id;
+        this.rowId = rowId;
         this.width = width;
         this.height = height;
         this.canRotate = canRotate;
@@ -21,6 +23,7 @@ class Cut {
     /**
      * @param {Object} data
      * @param {string} data.id
+     * @param {string} data.rowId
      * @param {number} data.width
      * @param {number} data.height
      * @param {boolean} data.can_rotate
@@ -28,7 +31,9 @@ class Cut {
      * @returns {Cut}
      */
     static map = function(data) {
+
         return new Cut(
+            data.id,
             data.rowId,
             data.width,
             data.height,
