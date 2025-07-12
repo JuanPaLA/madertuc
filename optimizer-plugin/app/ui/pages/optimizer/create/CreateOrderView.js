@@ -24,6 +24,8 @@ class CreateOrderView extends DefaultView {
             fileInput: jQuery('#excel-upload'),
             fileUploadBtn: jQuery('#upload-and-create-order')
         }
+        this.currentTabIndex = 0;
+        this.tabOrderRefs = []; // will store selectors or row/field keys
         this._setupListeners();
         this.init()
     }
@@ -100,21 +102,29 @@ class CreateOrderView extends DefaultView {
      * @param {Piece[]} rows
      */
     renderRows(rows) {
-
-        this.nodes.list.empty()
+        this.nodes.list.empty();
+        this.tabOrderRefs = [];
+        let tabIndexCounter = 1;
 
         rows.forEach(piece => {
+            const quantityRef = `${piece.row}-quantity`;
+            const baseRef = `${piece.row}-base`;
+            const heightRef = `${piece.row}-height`;
+            const commentsRef = `${piece.row}-comments`;
+
+            this.tabOrderRefs.push(quantityRef, baseRef, heightRef, commentsRef);
+
             let validClass = (!piece.isValid()) ? 'invalid' : '';
             let edgeClasses = this.getEdgeVisualizationClasses(piece);
 
             const rowHtml = `
                 <tr data-row="${piece.row}">
                     <td>${piece.row}</td>
-                    <td><input class="input-quantity" data-row="${piece.row}" type="number" value="${piece.quantity ?? ''}" min="1" max="100"/></td>
-                    <td><input class="input-base ${validClass}" data-row="${piece.row}" type="number" value="${piece.base ?? ''}" min="100" max="2590" /></td>
-                    <td><input class="input-height ${validClass}" data-row="${piece.row}" type="number" value="${piece.height ?? ''}" min="100" max="2590" /></td>
+                    <td><input tabindex="${tabIndexCounter++}" class="input-quantity" data-row="${piece.row}" type="number" value="${piece.quantity ?? ''}" min="1" max="100"/></td>
+                    <td><input tabindex="${tabIndexCounter++}" class="input-base ${validClass}" data-row="${piece.row}" type="number" value="${piece.base ?? ''}" min="100" max="2590" /></td>
+                    <td><input tabindex="${tabIndexCounter++}" class="input-height ${validClass}" data-row="${piece.row}" type="number" value="${piece.height ?? ''}" min="100" max="2590" /></td>
                     <td>
-                        <select class="select-grain" data-row="${piece.row}">
+                        <select class="select-grain" data-row="${piece.row}" tabindex="${tabIndexCounter++}" >
                             <option value="fija" ${piece.grain === 'fija' ? 'selected' : ''}>Fija</option>
                             <option value="libre" ${piece.grain === 'libre' ? 'selected' : ''}>Libre</option>
                         </select>
@@ -122,7 +132,7 @@ class CreateOrderView extends DefaultView {
                     
                     <td><div class="${edgeClasses}" data-row="${piece.row}"></div></td>                   
                        
-                    <td><textarea class="comments" data-row="${piece.row}" maxlength="256" rows="3">${piece.comments}</textarea></td>
+                    <td><textarea tabindex="${tabIndexCounter++}" class="comments" data-row="${piece.row}" maxlength="256" rows="3">${piece.comments}</textarea></td>
                     <td>                   
                       <a href="#" data-row="${piece.row}" class="clone-row" title="Copiar fila">
                         <span style="color:blue;">📄</span>
@@ -135,6 +145,8 @@ class CreateOrderView extends DefaultView {
             `;
             this.nodes.list.append(rowHtml)
         });
+
+        //this.nodes.fileUploadBtn.attr('tabindex', tabIndexCounter++);
     }
 
     /**
@@ -375,6 +387,33 @@ class CreateOrderView extends DefaultView {
         await this.presenter.createOrderFromExcel(file);
     }
 
+    handleTabKey(event) {
+        if (event.key === "Tab") {
+            // Get current tab ref
+            const currentRef = event.target.getAttribute('data-tab-ref');
+            let idx = this.tabOrderRefs.indexOf(currentRef);
+
+            // Determine direction
+            const isBackward = event.shiftKey;
+            let newIdx = idx + (isBackward ? -1 : 1);
+
+            // Clamp or wrap as needed
+            if (newIdx < 0) newIdx = this.tabOrderRefs.length - 1;
+            if (newIdx >= this.tabOrderRefs.length) newIdx = 0;
+
+            this.currentTabIndex = newIdx;
+
+            // Optionally, move focus yourself
+            // (If you want to take over tabbing completely)
+            // Uncomment below if you want to override native tab
+            // event.preventDefault();
+            // const selector = `[data-tab-ref="${this.tabOrderRefs[newIdx]}"]`;
+            // const el = this.nodes.list.find(selector)[0];
+            // if (el) el.focus();
+        }
+    }
+
+
 
     _setupListeners() {
         jQuery(document).on('change', '.input-quantity', this.handleQuantityInput.bind(this))
@@ -397,6 +436,7 @@ class CreateOrderView extends DefaultView {
         jQuery(document).on('click', '.edge-border', this.handleEdgeBorderSelection.bind(this))
         this.nodes.optimizar.on('click', this.handleOptimizarSubmit.bind(this))
         this.nodes.fileUploadBtn.on('click', this.handleExcelUpload.bind(this));
+        jQuery(document).on('keydown', '.input-quantity, .input-base, .input-height, .comments', this.handleTabKey.bind(this));
     }
 
     /**

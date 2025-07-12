@@ -4,21 +4,23 @@ class CreateOrderViewModel extends DefaultViewModel {
      */
     constructor(view) {
         super();
+        console.log(ENVIRONMENT)
+        const IS_DEVELOPMENT = ENVIRONMENT === 'DEVELOPMENT'
         this._addObserver(() => view.update(this));
         /**** @type {Piece[]}*/
         this.rows = [new Piece(1)]
         /**** @type {string}*/
-        this.projectName = `Proyecto: ${new Date().toLocaleDateString()}`
+        this.projectName = IS_DEVELOPMENT ? `Proyecto: ${new Date().toLocaleDateString()}` : ''
         /**** @type {string}*/
-        this.customerNID = '34185860'
+        this.customerNID = IS_DEVELOPMENT ? '34185860' : ''
         /**** @type {string}*/
-        this.customerName = 'Juan Pablo López'
+        this.customerName = IS_DEVELOPMENT ? 'Juan Pablo López' : ''
         /**** @type {string}*/
-        this.customerEmail = 'juanlopezalurralde@gmail.com'
+        this.customerEmail = IS_DEVELOPMENT ? 'juanlopezalurralde@gmail.com' : ''
         /**** @type {string}*/
         this.boardType = BoardType.AGLOMERADO_M_BLANCO_SOFT
-        this.narrowBanding = null
-        this.broadBanding = null
+        this.narrowBanding = IS_DEVELOPMENT ? NarrowEdgeBanding.ABS_GRIS_ARCILLA_U727 : null
+        this.broadBanding = IS_DEVELOPMENT ? BroadEdgeBanding.ABS_GRIS_CUBANITA_U767 : null
         /**** @type {Piece|null}*/
         this.selectedPiece = null
         /**** @type {boolean}*/
