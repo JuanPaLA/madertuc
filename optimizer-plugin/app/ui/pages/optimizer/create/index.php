@@ -40,7 +40,7 @@
                     </div>
                     <div class="form-group">
                         <label><strong>Restricciones de corte</strong></label>
-                        <p>Cortes mínimos de: <b>100mm</b><br>
+                        <p>Cortes mínimos de: <b>80mm</b><br>
                             Rstricción de seguridad: No se permiten cortes menores a <b>350mm x 100 mm</b></p>
                     </div>
                 </div>
@@ -108,8 +108,8 @@
                 <tr>
                     <th rowspan="3">#</th>
                     <th rowspan="3">Cant</th>
-                    <th rowspan="3">Base <br>(mm)</th>
-                    <th rowspan="3">Altura <br>(mm)</th>
+                    <th rowspan="3">Largo <br>(mm)</th>
+                    <th rowspan="3">Ancho <br>(mm)</th>
                     <th rowspan="3">Veta</th>
                     <th colspan="1">Tapacantos</th>
                     <th rowspan="2">Nombre -<br>Comentarios</th>

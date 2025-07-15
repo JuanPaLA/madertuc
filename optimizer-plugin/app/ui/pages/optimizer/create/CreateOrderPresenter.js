@@ -150,7 +150,7 @@ class CreateOrderPresenter {
     async submit() {
         let isValid = this.#validateModel()
         if (!isValid) {
-            alert('Orden inválida. Convalidar nombre de proyecto (no vacío) y un email correspondiente de ccliente')
+            alert('Orden inválida: Convalidar nombre de proyecto (no vacío) y un email correspondiente de cliente y elección de placas y cantos.')
             return
         }
 
@@ -162,7 +162,6 @@ class CreateOrderPresenter {
             location.replace(`${location.origin}/optimizer/result/?order_id=${id}`)
         } catch (error) {
             let payload = JSON.parse(error.response)
-            console.log(payload)
             this._model.setLoading(false)
             alert(payload.data.message)
         } finally {
@@ -181,7 +180,7 @@ class CreateOrderPresenter {
 
         try {
             this._model.setLoading(true);
-            const response = await fetch(optimizer_params.ajax_url, {
+            const response = await fetch(ubix_params.ajax_url, {
                 method: 'POST',
                 body: formData
             });
@@ -213,7 +212,6 @@ class CreateOrderPresenter {
 
         const board = data.board_configs ?? {};
 
-        this._model.setBoardType(BoardType.fromString(board.type));
         if (board.narrow_banding) {
             this._model.setNarrowBandingType(NarrowEdgeBanding.fromString(board.narrow_banding));
         }
@@ -222,7 +220,7 @@ class CreateOrderPresenter {
         }
 
         // ✅ Hydrate Pieces
-        const pieces = data.rows.map(row => {
+        this._model.rows = data.rows.map(row => {
             const piece = new Piece(row.row);
             piece.setQuantity(row.quantity);
             piece.setBase(row.base);
@@ -238,8 +236,6 @@ class CreateOrderPresenter {
             piece.setComments(row.comments);
             return piece;
         });
-
-        this._model.rows = pieces;
         this._model.notifyObservers();
     }
 

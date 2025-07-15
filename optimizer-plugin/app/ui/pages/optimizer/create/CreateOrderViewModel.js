@@ -4,7 +4,6 @@ class CreateOrderViewModel extends DefaultViewModel {
      */
     constructor(view) {
         super();
-        console.log(ENVIRONMENT)
         const IS_DEVELOPMENT = ENVIRONMENT === 'DEVELOPMENT'
         this._addObserver(() => view.update(this));
         /**** @type {Piece[]}*/
@@ -243,7 +242,25 @@ class CreateOrderViewModel extends DefaultViewModel {
             this.projectName.length <= 100;
         const areAllRowsValid = this.rows.every(row => row.isValid());
 
-        return isValidNID && isProjectNameValid && areAllRowsValid;
+        let anyFino = false;
+        let anyGrueso = false;
+
+        for (const row of this.rows) {
+            for (const side of Object.keys(row.edgeBandings)) {
+                if (row.edgeBandings[side] === EdgeBanding.FINO) {
+                    anyFino = true;
+                }
+                if (row.edgeBandings[side] === EdgeBanding.GRUESO) {
+                    anyGrueso = true;
+                }
+            }
+        }
+
+        const isValidBoard = this.boardType
+        const isNarrowBandingValid = !anyFino || !!this.narrowBanding;
+        const isBroadBandingValid = !anyGrueso || !!this.broadBanding;
+
+        return isValidNID && isProjectNameValid && areAllRowsValid && isBroadBandingValid && isNarrowBandingValid && isValidBoard;
     }
 
     _getOrCreateRow(rowNumber) {
@@ -254,6 +271,4 @@ class CreateOrderViewModel extends DefaultViewModel {
         }
         return row
     }
-
-
 }

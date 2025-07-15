@@ -121,8 +121,8 @@ class CreateOrderView extends DefaultView {
                 <tr data-row="${piece.row}">
                     <td>${piece.row}</td>
                     <td><input tabindex="${tabIndexCounter++}" class="input-quantity" data-row="${piece.row}" type="number" value="${piece.quantity ?? ''}" min="1" max="100"/></td>
-                    <td><input tabindex="${tabIndexCounter++}" class="input-base ${validClass}" data-row="${piece.row}" type="number" value="${piece.base ?? ''}" min="100" max="2590" /></td>
                     <td><input tabindex="${tabIndexCounter++}" class="input-height ${validClass}" data-row="${piece.row}" type="number" value="${piece.height ?? ''}" min="100" max="2590" /></td>
+                    <td><input tabindex="${tabIndexCounter++}" class="input-base ${validClass}" data-row="${piece.row}" type="number" value="${piece.base ?? ''}" min="100" max="2590" /></td>
                     <td>
                         <select class="select-grain" data-row="${piece.row}" tabindex="${tabIndexCounter++}" >
                             <option value="fija" ${piece.grain === 'fija' ? 'selected' : ''}>Fija</option>
@@ -400,14 +400,6 @@ class CreateOrderView extends DefaultView {
             if (newIdx >= this.tabOrderRefs.length) newIdx = 0;
 
             this.currentTabIndex = newIdx;
-
-            // Optionally, move focus yourself
-            // (If you want to take over tabbing completely)
-            // Uncomment below if you want to override native tab
-            // event.preventDefault();
-            // const selector = `[data-tab-ref="${this.tabOrderRefs[newIdx]}"]`;
-            // const el = this.nodes.list.find(selector)[0];
-            // if (el) el.focus();
         }
     }
 

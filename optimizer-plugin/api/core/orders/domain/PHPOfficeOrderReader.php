@@ -22,10 +22,10 @@ class PHPOfficeOrderReader implements OrderReader {
         $this->ensureSheetIsLoaded();
 
         return new OrderDto(
-            project_name: (string) $this->sheet->getCell('B1')->getValue(),
-            customer_nid: (string) $this->sheet->getCell('B3')->getValue(),
-            customer_name: (string) $this->sheet->getCell('B2')->getValue(),
-            customer_email: (string) $this->sheet->getCell('B4')->getValue(),
+            project_name: (string) $this->sheet->getCell('C4')->getValue(),
+            customer_nid: (string) $this->sheet->getCell('C6')->getValue(),
+            customer_name: (string) $this->sheet->getCell('C5')->getValue(),
+            customer_email: strtolower($this->sheet->getCell('C7')->getValue()),
             rows: $this->getRowsDto()
         );
     }
@@ -34,9 +34,9 @@ class PHPOfficeOrderReader implements OrderReader {
         $this->ensureSheetIsLoaded();
 
         return new ProjectConfig(
-            boardType: (string) $this->sheet->getCell('F1')->getValue(),
-            narrowBanding: (string) $this->sheet->getCell('F2')->getValue(),
-            broadBanding: (string) $this->sheet->getCell('F3')->getValue()
+            boardType: (string) $this->sheet->getCell('F1')->getValue() ?: 'AGLOMERADO_M_BLANCO_SOFT',
+            narrowBanding: (string) $this->sheet->getCell('F2')->getValue() ?: null,
+            broadBanding: (string) $this->sheet->getCell('F3')->getValue() ?: null
         );
     }
 
@@ -44,13 +44,13 @@ class PHPOfficeOrderReader implements OrderReader {
         $this->ensureSheetIsLoaded();
 
         $rows = [];
-        $startRow = 7;
+        $startRow = 10;
 
         for ($i = $startRow; $i < 1000; $i++) {
-            $rowNumber = $this->sheet->getCell("A{$i}")->getValue();
+            $rowNumber = $this->sheet->getCell("A{$i}")->getValue() ?: ($i - $startRow + 1);
             $quantity = $this->sheet->getCell("B{$i}")->getValue();
-            $base = $this->sheet->getCell("C{$i}")->getValue();
-            $height = $this->sheet->getCell("D{$i}")->getValue();
+            $height = $this->sheet->getCell("C{$i}")->getValue();
+            $base = $this->sheet->getCell("D{$i}")->getValue();
 
             if (empty($rowNumber) || empty($quantity) || empty($base) || empty($height)) {
                 continue;
@@ -59,13 +59,13 @@ class PHPOfficeOrderReader implements OrderReader {
             $grain = (string) $this->sheet->getCell("E{$i}")->getValue() ?: 'LIBRE';
 
             $edgeBandings = [
-                'top' => (string) $this->sheet->getCell("F{$i}")->getValue() ?: '',
-                'right' => (string) $this->sheet->getCell("G{$i}")->getValue() ?: '',
-                'bottom' => (string) $this->sheet->getCell("H{$i}")->getValue() ?: '',
-                'left' => (string) $this->sheet->getCell("I{$i}")->getValue() ?: ''
+                'top' => (string) $this->sheet->getCell("L{$i}")->getValue() ?: '', //ANCHO A
+                'right' => (string) $this->sheet->getCell("J{$i}")->getValue() ?: '', //LARGO B
+                'bottom' => (string) $this->sheet->getCell("N{$i}")->getValue() ?: '', //ANCHO B
+                'left' => (string) $this->sheet->getCell("H{$i}")->getValue() ?: '' //LARGO A
             ];
 
-            $comments = (string) $this->sheet->getCell("J{$i}")->getValue() ?? '';
+            $comments = (string) $this->sheet->getCell("F{$i}")->getValue() ?? '';
 
             $rows[] = new RowDto(
                 row: (int) $rowNumber,

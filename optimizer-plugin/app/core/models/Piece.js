@@ -115,8 +115,10 @@ const EdgeBanding = {
 
     fromString(value) {
         switch (value.toLowerCase()) {
+            case '2':
             case 'grueso':
                 return EdgeBanding.GRUESO
+            case '1':
             case 'fino':
                 return EdgeBanding.FINO
             default:
@@ -130,14 +132,19 @@ const Grain = {
     LIBRE: 'libre',
 
     fromString(value) {
-        switch (value.toLowerCase()) {
-            case 'fija':
-                return Grain.FIJA
-            case 'libre':
-                return Grain.LIBRE
-            default:
-                return new Error('value can not be casted to veta')
+        try {
+            switch (value.toLowerCase()) {
+                case 'fija':
+                    return Grain.FIJA
+                case 'libre':
+                    return Grain.LIBRE
+                default:
+                    return Grain.LIBRE
+            }
+        } catch (e) {
+            return Grain.LIBRE
         }
+
     }
 }
 
@@ -173,7 +180,7 @@ class Piece {
     hasValidDimensions() {
         if (this.base === null || this.height === null) return false
 
-        const minDimension = 100
+        const minDimension = 80
         const minSafeWidthOrHeight = 350
 
         const isBaseValid = this.base >= minDimension
@@ -191,12 +198,12 @@ class Piece {
     }
 
     setBase(value) {
-        if (value < 100) throw new Error('Height must be 100 or greater')
+        if (value < 80) throw new Error('Height must be 100 or greater')
         this.base = parseInt(value) || 0;
     }
 
     setHeight(value) {
-        if (value < 100) throw new Error('Height must be 100 or greater')
+        if (value < 80) throw new Error('Height must be 100 or greater')
         this.height = parseInt(value) || 0;
     }
 
