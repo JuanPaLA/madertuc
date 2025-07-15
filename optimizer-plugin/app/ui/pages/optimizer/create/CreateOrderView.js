@@ -74,6 +74,20 @@ class CreateOrderView extends DefaultView {
         this.renderRows(model.rows)
         this.renderEdges(model.selectedPiece, model.broadBanding, model.narrowBanding)
         this.setLoader(model.isLoading)
+        this.renderModalDetails(model.selectedPiece)
+    }
+
+    /**
+     *
+     * @param {Piece|null} piece
+     */
+    renderModalDetails(piece) {
+        if (piece) {
+            jQuery('.edge-border.top-border').empty()
+            jQuery('.edge-border.top-border').append(`<div style="display: flex;justify-content: center;height: 127%; align-items: anchor-center;"><p>${piece.height}mm</p></div>`)
+            jQuery('.edge-border.right-border').empty()
+            jQuery('.edge-border.right-border').append(`<div style="display: flex;justify-content: flex-end;"><p>${piece.base}mm</p></div>`)
+        }
     }
 
     /**

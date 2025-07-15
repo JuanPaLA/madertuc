@@ -191,7 +191,7 @@
         position: relative;
         width: 150px;
         height: 150px;
-        margin: 20px auto 25px auto;
+        margin: 100px auto 25px auto;
     }
 
     .edge-selector {
