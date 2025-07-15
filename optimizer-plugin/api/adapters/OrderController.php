@@ -3,6 +3,7 @@
 namespace OPTIMIZER\Api\adapters;
 
 use InvalidArgumentException;
+use JetBrains\PhpStorm\NoReturn;
 use OPTIMIZER\Api\core\base\domain\Pagination;
 use OPTIMIZER\Api\core\Core;
 use OPTIMIZER\Api\core\orders\app\useCases\createOrder\CreateOrderRequest;
@@ -21,7 +22,23 @@ class OrderController {
         add_action( 'wp_ajax_search_orders', [$this, 'handleSearchOrders']);
         add_action( 'wp_ajax_upload_order_file', [ $this, 'handleUploadOrderFile' ] );
         add_action( 'wp_ajax_nopriv_upload_order_file', [ $this, 'handleUploadOrderFile' ] );
+	    add_action('wp_ajax_download_order_template', [$this, 'handleDownloadOrderTemplate']);
     }
+
+	#[NoReturn] public function handleDownloadOrderTemplate(): void {
+		$template_path = plugin_dir_path(__FILE__) . '../../statics/order-template.xlsx';
+
+		if (!file_exists($template_path)) {
+			wp_send_json_error(['message' => 'Template not found.'], 404);
+			exit;
+		}
+
+		header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+		header('Content-Disposition: attachment; filename="order-template.xlsx"');
+		header('Content-Length: ' . filesize($template_path));
+		readfile($template_path);
+		exit;
+	}
 
 	public function handleDeleteOrder(): void {
 		try {

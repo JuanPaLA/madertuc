@@ -16,6 +16,8 @@
                 <input type="file" id="excel-upload" accept=".xlsx,.xls" />
                 <button id="upload-and-create-order">📥 Crear pedido desde Excel</button>
             </div>
+            <a href="<?php echo admin_url('admin-ajax.php?action=download_order_template'); ?>">Descargar template</a>
+
         </section>
 
 
@@ -111,7 +113,7 @@
                     <th rowspan="3">Largo <br>(mm)</th>
                     <th rowspan="3">Ancho <br>(mm)</th>
                     <th rowspan="3">Veta</th>
-                    <th colspan="1">Tapacantos</th>
+                    <th colspan="1">Cantos</th>
                     <th rowspan="2">Nombre -<br>Comentarios</th>
                     <th rowspan="2">Opciones</th>
                 </tr>
@@ -145,7 +147,7 @@
 </dialog>
 
 <dialog id="edges-modal">
-    <h3>Configuración de Tapacantos</h3>
+    <h3>Configuración de Cantos</h3>
     <p style="margin-bottom: 10px;">Haz clic en un borde para aplicar <strong>canto fino</strong> (azul), doble clic para <strong>canto grueso</strong> (rojo), y un tercer clic para quitarlo.</p>
 
     <div class="edge-wrapper">
