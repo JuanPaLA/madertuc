@@ -180,6 +180,19 @@ class CreateOrderView extends DefaultView {
     }
 
     /**
+     * Displays an error dialog with a list of errors.
+     * @param {string[]} errors
+     */
+    showErrorDialog(errors) {
+        const $modal = this.nodes.errorModal;
+        const $list = jQuery('<ul></ul>');
+        errors.forEach(msg => $list.append(`<li>${msg}</li>`));
+        $modal.find('p').empty().append($list);
+        $modal[0].showModal();
+    }
+
+
+    /**
      * @param {Event} event
      */
     handleQuantityInput(event) {

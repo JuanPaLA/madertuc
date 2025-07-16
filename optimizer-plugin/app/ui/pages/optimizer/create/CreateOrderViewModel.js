@@ -230,37 +230,54 @@ class CreateOrderViewModel extends DefaultViewModel {
         this.setBandingForEdgeInRow(newSideBanding, side, this.selectedPiece.row)
     }
 
-    isValidOrder() {
-        let isValidNID
-        try {
-            isValidNID = !isNaN(parseInt(this.customerNID.replace('.', '')))
-        } catch (e) {
-            isValidNID = false
+    getValidationErrors() {
+        const errors = [];
+
+        if (typeof this.projectName !== 'string' || this.projectName.trim().length === 0) {
+            errors.push('Nombre de proyecto es requerido');
         }
-        const isProjectNameValid = typeof this.projectName === 'string' &&
-            this.projectName.length >= 1 &&
-            this.projectName.length <= 100;
-        const areAllRowsValid = this.rows.every(row => row.isValid());
+        if (this.projectName.length > 100) {
+            errors.push('El nombre de proyecto no puede ser mayor a 100 caracteres');
+        }
 
-        let anyFino = false;
-        let anyGrueso = false;
+        if (!this.customerNID || isNaN(parseInt(this.customerNID.replace('.', '')))) {
+            errors.push('El DNI tiene que ser un número válido');
+        }
 
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!this.customerEmail || !emailRegex.test(this.customerEmail)) {
+            errors.push('Email de cliente no válido');
+        }
+
+        if (!this.boardType) {
+            errors.push('Debes seleccionar un tipo de placa.');
+        }
+
+        let anyFino = false, anyGrueso = false;
         for (const row of this.rows) {
             for (const side of Object.keys(row.edgeBandings)) {
-                if (row.edgeBandings[side] === EdgeBanding.FINO) {
-                    anyFino = true;
-                }
-                if (row.edgeBandings[side] === EdgeBanding.GRUESO) {
-                    anyGrueso = true;
-                }
+                if (row.edgeBandings[side] === EdgeBanding.FINO) anyFino = true;
+                if (row.edgeBandings[side] === EdgeBanding.GRUESO) anyGrueso = true;
             }
         }
+        if (anyFino && !this.narrowBanding) {
+            errors.push('Seleccionar canto fino.');
+        }
+        if (anyGrueso && !this.broadBanding) {
+            errors.push('Seleccionar canto grueso.');
+        }
 
-        const isValidBoard = this.boardType
-        const isNarrowBandingValid = !anyFino || !!this.narrowBanding;
-        const isBroadBandingValid = !anyGrueso || !!this.broadBanding;
+        this.rows.forEach((row, i) => {
+            if (!row.isValid()) {
+                errors.push(`Fila ${row.row} es invalida: dimensiones incorrectas.`);
+            } else {
+                if (!row.hasValidDimensions()) {
+                    errors.push(`Row ${row.row} has invalid dimensions.`);
+                }
+            }
+        });
 
-        return isValidNID && isProjectNameValid && areAllRowsValid && isBroadBandingValid && isNarrowBandingValid && isValidBoard;
+        return errors;
     }
 
     _getOrCreateRow(rowNumber) {

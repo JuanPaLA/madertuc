@@ -12,11 +12,16 @@
 
         <section id="upload-section" class="project-card">
             <h3>Cargar archivo Excel</h3>
-            <div style="display: flex; gap: 1rem; align-items: center;">
+            <div style="display: flex; gap: 1rem; align-items: center; justify-content: space-between;">
                 <input type="file" id="excel-upload" accept=".xlsx,.xls" />
                 <button id="upload-and-create-order">📥 Crear pedido desde Excel</button>
+                <a href="<?php echo admin_url('admin-ajax.php?action=download_order_template'); ?>"
+                   class="download-template-btn"
+                   download>
+                    📥 Descargar Modelo
+                </a>
             </div>
-            <a href="<?php echo admin_url('admin-ajax.php?action=download_order_template'); ?>">Descargar template</a>
+
 
         </section>
 
@@ -62,7 +67,7 @@
                 </div>
                 <div class="form-group">
                     <label for="customer-nid">DNI de cliente</label>
-                    <input type="text" id="customer-nid" placeholder="DNI de cliente" />
+                    <input type="number" id="customer-nid" placeholder="DNI de cliente" />
                 </div>
                 <div class="form-group">
                     <label for="customer-email">Email de cliente</label>

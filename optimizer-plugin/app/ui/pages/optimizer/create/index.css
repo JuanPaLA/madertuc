@@ -280,3 +280,25 @@ td a:hover {
     padding: 15px;
 }
 
+.download-template-btn {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 12px 24px;
+    background: linear-gradient(90deg, #2196f3, #21cbf3);
+    color: #fff !important;
+    font-weight: bold;
+    border-radius: 6px;
+    border: none;
+    box-shadow: 0 2px 6px rgba(33,150,243,0.2);
+    text-decoration: none;
+    font-size: 1.1rem;
+    transition: background 0.2s, box-shadow 0.2s, transform 0.1s;
+    cursor: pointer;
+}
+.download-template-btn:hover, .download-template-btn:focus {
+    background: linear-gradient(90deg, #1976d2, #00bcd4);
+    box-shadow: 0 4px 12px rgba(33,150,243,0.25);
+    transform: scale(1.04);
+    text-decoration: none;
+    outline: none;
+}

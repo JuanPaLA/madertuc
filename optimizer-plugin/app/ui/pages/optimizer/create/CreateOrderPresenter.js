@@ -148,9 +148,9 @@ class CreateOrderPresenter {
     }
 
     async submit() {
-        let isValid = this.#validateModel()
-        if (!isValid) {
-            alert('Orden inválida: Convalidar nombre de proyecto (no vacío) y un email correspondiente de cliente y elección de placas y cantos.')
+        let errors = this._model.getValidationErrors()
+        if (errors.length > 0) {
+            this.view.showErrorDialog(errors)
             return
         }
 
@@ -238,30 +238,6 @@ class CreateOrderPresenter {
         });
         this._model.notifyObservers();
     }
-
-
-
-    /**
-     * Validates the model by checking each row's validity.
-     * @returns {boolean} true if all rows are valid, false otherwise.
-     */
-    #validateModel() {
-        let isValidOrder = this._model.isValidOrder()
-        let isValidFlag = true
-
-        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        let isValidaEmail= emailRegex.test(this._model.customerEmail);
-
-        for (const row of this._model.rows) {
-            if (!row.hasValidDimensions()) {
-                isValidFlag = false
-                break
-            }
-        }
-
-        return isValidFlag && isValidOrder && isValidaEmail
-    }
-
 
 }
 
