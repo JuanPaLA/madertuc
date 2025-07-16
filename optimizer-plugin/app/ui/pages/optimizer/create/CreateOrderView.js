@@ -84,9 +84,9 @@ class CreateOrderView extends DefaultView {
     renderModalDetails(piece) {
         if (piece) {
             jQuery('.edge-border.top-border').empty()
-            jQuery('.edge-border.top-border').append(`<div style="display: flex;justify-content: center;height: 127%; align-items: anchor-center;"><p>${piece.height}mm</p></div>`)
+            jQuery('.edge-border.top-border').append(`<div style="display: flex;justify-content: center;height: 127%; align-items: anchor-center;"><p>${piece.base}mm</p></div>`)
             jQuery('.edge-border.right-border').empty()
-            jQuery('.edge-border.right-border').append(`<div style="display: flex;justify-content: flex-end;"><p>${piece.base}mm</p></div>`)
+            jQuery('.edge-border.right-border').append(`<div style="display: flex;justify-content: flex-end;"><p>${piece.height}mm</p></div>`)
         }
     }
 
@@ -95,10 +95,18 @@ class CreateOrderView extends DefaultView {
      * @param {CreateOrderViewModel} model
      */
     renderProjectDetails(model) {
-        this.nodes.projectName.val(model.projectName)
-        this.nodes.customerNid.val(model.customerNID)
-        this.nodes.customerName.val(model.customerName)
-        this.nodes.customerEmail.val(model.customerEmail)
+        this.nodes.projectName
+            .val(model.projectName)
+            .toggleClass('input-error', !!model.errorsMap.projectName)
+        this.nodes.customerNid
+            .val(model.customerNid)
+            .toggleClass('input-error', !!model.errorsMap.customerNid)
+        this.nodes.customerName
+            .val(model.customerName)
+            .toggleClass('input-error', !!model.errorsMap.customerName)
+        this.nodes.customerEmail
+            .val(model.customerEmail)
+            .toggleClass('input-error', !!model.errorsMap.customerEmail)
     }
 
     /**
@@ -106,9 +114,15 @@ class CreateOrderView extends DefaultView {
      * @param {CreateOrderViewModel} model
      */
     renderConfigDetails(model) {
-        this.nodes.boardType.val(model.boardType)
-        model.narrowBanding && this.nodes.narrowBanding.val(model.narrowBanding)
-        model.broadBanding && this.nodes.broadBanding.val(model.broadBanding)
+        this.nodes.boardType
+            .val(model.boardType)
+            .toggleClass('input-error', !!model.errorsMap.boardType)
+        this.nodes.narrowBanding
+            .val(model.narrowBanding)
+            .toggleClass('input-error', !!model.errorsMap.narrowBanding)
+        this.nodes.broadBanding
+            .val(model.broadBanding)
+            .toggleClass('input-error', !!model.errorsMap.broadBanding)
     }
 
     /**
@@ -128,7 +142,7 @@ class CreateOrderView extends DefaultView {
 
             this.tabOrderRefs.push(quantityRef, baseRef, heightRef, commentsRef);
 
-            let validClass = (!piece.isValid()) ? 'invalid' : '';
+            let validClass = (!piece.isValid()) ? 'input-error' : '';
             let edgeClasses = this.getEdgeVisualizationClasses(piece);
 
             const rowHtml = `

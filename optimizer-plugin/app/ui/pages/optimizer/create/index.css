@@ -167,8 +167,8 @@ td a:hover {
     background-color: #218838;
 }
 
-.invalid {
-    border: solid 1px red !important;
+.input-error {
+    border: solid 3px red !important;
 }
 
 .edge {

@@ -72,7 +72,7 @@ class HttpOrderService extends OrderService {
     #toRequest(model) {
         return {
             project_name: model.projectName,
-            customer_nid: model.customerNID,
+            customer_nid: model.customerNid,
             customer_name: model.customerName,
             customer_email: model.customerEmail,
             rows: model.rows.map(row => row.toJSON() ),

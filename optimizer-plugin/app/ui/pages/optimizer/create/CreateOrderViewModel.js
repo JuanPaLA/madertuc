@@ -11,19 +11,20 @@ class CreateOrderViewModel extends DefaultViewModel {
         /**** @type {string}*/
         this.projectName = IS_DEVELOPMENT ? `Proyecto: ${new Date().toLocaleDateString()}` : ''
         /**** @type {string}*/
-        this.customerNID = IS_DEVELOPMENT ? '34185860' : ''
+        this.customerNid = IS_DEVELOPMENT ? '34185860' : ''
         /**** @type {string}*/
         this.customerName = IS_DEVELOPMENT ? 'Juan Pablo López' : ''
         /**** @type {string}*/
         this.customerEmail = IS_DEVELOPMENT ? 'juanlopezalurralde@gmail.com' : ''
         /**** @type {string}*/
-        this.boardType = BoardType.AGLOMERADO_M_BLANCO_SOFT
+        this.boardType = IS_DEVELOPMENT ? BoardType.AGLOMERADO_M_BLANCO_SOFT : null
         this.narrowBanding = IS_DEVELOPMENT ? NarrowEdgeBanding.ABS_GRIS_ARCILLA_U727 : null
         this.broadBanding = IS_DEVELOPMENT ? BroadEdgeBanding.ABS_GRIS_CUBANITA_U767 : null
         /**** @type {Piece|null}*/
         this.selectedPiece = null
         /**** @type {boolean}*/
         this.isLoading = false
+        this.errorsMap = {}
     }
 
     /**
@@ -70,7 +71,7 @@ class CreateOrderViewModel extends DefaultViewModel {
      * @param {string} value
      */
     setCustomerNID(value) {
-        this.customerNID = value
+        this.customerNid = value
         this.notifyObservers()
     }
 
@@ -232,25 +233,32 @@ class CreateOrderViewModel extends DefaultViewModel {
 
     getValidationErrors() {
         const errors = [];
+        const errorsMap = {}
+        this.errorsMap = errorsMap
 
         if (typeof this.projectName !== 'string' || this.projectName.trim().length === 0) {
             errors.push('Nombre de proyecto es requerido');
+            errorsMap['projectName'] = 'Nombre de proyecto es requerido'
         }
         if (this.projectName.length > 100) {
             errors.push('El nombre de proyecto no puede ser mayor a 100 caracteres');
+            errorsMap['projectName'] = 'El nombre de proyecto no puede ser mayor a 100 caracteres'
         }
 
-        if (!this.customerNID || isNaN(parseInt(this.customerNID.replace('.', '')))) {
+        if (!this.customerNid || isNaN(parseInt(this.customerNid.replace('.', '')))) {
             errors.push('El DNI tiene que ser un número válido');
+            errorsMap['customerNid'] = 'El DNI tiene que ser un número válido'
         }
 
         const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
         if (!this.customerEmail || !emailRegex.test(this.customerEmail)) {
             errors.push('Email de cliente no válido');
+            errorsMap['customerEmail'] = 'Email de cliente no válido'
         }
 
         if (!this.boardType) {
             errors.push('Debes seleccionar un tipo de placa.');
+            errorsMap['boardType'] = 'Debes seleccionar un tipo de placa'
         }
 
         let anyFino = false, anyGrueso = false;
@@ -262,9 +270,11 @@ class CreateOrderViewModel extends DefaultViewModel {
         }
         if (anyFino && !this.narrowBanding) {
             errors.push('Seleccionar canto fino.');
+            errorsMap['narrowBanding'] = 'Seleccionar canto fino.'
         }
         if (anyGrueso && !this.broadBanding) {
             errors.push('Seleccionar canto grueso.');
+            errorsMap['broadBanding'] = 'Seleccionar canto grueso.'
         }
 
         this.rows.forEach((row, i) => {
@@ -277,6 +287,8 @@ class CreateOrderViewModel extends DefaultViewModel {
             }
         });
 
+        this.errorsMap = errorsMap
+        this.notifyObservers()
         return errors;
     }
 
