@@ -36,8 +36,8 @@
                     <div class="form-group">
                         <label><strong>Tipos de Cantos</strong></label>
                         <ul>
-                            <li><b>Fino</b>: 0.45mm</li>
-                            <li><b>Grueso</b>: 2mm</li>
+                            <li><b>Canto 0.4mm</b></li>
+                            <li><b>Canto 2mm</b></li>
                         </ul>
                     </div>
                     <div class="form-group">
@@ -87,14 +87,14 @@
                     </div>
 
                     <div class="form-group">
-                        <label for="broad-banding"><strong>Canto GRUESO 23mm</strong></label>
+                        <label for="broad-banding"><strong>Canto 2mm</strong></label>
                         <select id="broad-banding">
                             <option selected disabled>Selecciona una opción</option>
                         </select>
                     </div>
 
                     <div class="form-group">
-                        <label for="narrow-banding"><strong>Canto FINO 0.4mm</strong></label>
+                        <label for="narrow-banding"><strong>Canto 0.4mm</strong></label>
                         <select id="narrow-banding">
                             <option selected disabled>Selecciona una opción</option>
                         </select>
