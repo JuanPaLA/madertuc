@@ -236,6 +236,7 @@ class CreateOrderPresenter {
             piece.setComments(row.comments);
             return piece;
         });
+        this._model.getValidationErrors()
         this._model.notifyObservers();
     }
 
