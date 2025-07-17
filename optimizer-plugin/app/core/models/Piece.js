@@ -198,12 +198,12 @@ class Piece {
     }
 
     setBase(value) {
-        if (value < 80) throw new Error('Height must be 100 or greater')
+        /*if (value < 80) throw new Error('Height must be 100 or greater')*/
         this.base = parseInt(value) || 0;
     }
 
     setHeight(value) {
-        if (value < 80) throw new Error('Height must be 100 or greater')
+        /*if (value < 80) throw new Error('Height must be 100 or greater')*/
         this.height = parseInt(value) || 0;
     }
 
