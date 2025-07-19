@@ -158,9 +158,10 @@ class CreateOrderView extends DefaultView {
                         </select>
                     </td>
                     
+                    <td><textarea tabindex="${tabIndexCounter++}" class="comments" data-row="${piece.row}" maxlength="256" rows="3">${piece.comments}</textarea></td>
+                    
                     <td><div class="${edgeClasses}" data-row="${piece.row}"></div></td>                   
                        
-                    <td><textarea tabindex="${tabIndexCounter++}" class="comments" data-row="${piece.row}" maxlength="256" rows="3">${piece.comments}</textarea></td>
                     <td>                   
                       <a href="#" data-row="${piece.row}" class="clone-row" title="Copiar fila">
                         <span style="color:blue;">📄</span>

@@ -118,8 +118,8 @@
                     <th rowspan="3">Largo <br>(mm)</th>
                     <th rowspan="3">Ancho <br>(mm)</th>
                     <th rowspan="3">Veta</th>
-                    <th colspan="1">Cantos</th>
                     <th rowspan="2">Nombre -<br>Comentarios</th>
+                    <th colspan="1">Cantos</th>
                     <th rowspan="2">Opciones</th>
                 </tr>
                 </thead>
