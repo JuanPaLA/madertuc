@@ -2,10 +2,15 @@
 
 ?>
 
+<script type="text/javascript">
+    const PUBLIC_URL = <?php echo json_encode(PUBLIC_URL); ?>;
+</script>
+
 <div class="page-content order-detail">
     <main class="container">
         <div style="display:flex; justify-content: flex-end; margin: 10px 0;">
             <button id="header-print-button">🖨️ Imprimir Orden de trabajo</button>
+            <a href="" id="header-excel-button">🖨️ Descargar Excel</a>
         </div>
         <!-- Order Details -->
         <section id="order-details" class="card-section">

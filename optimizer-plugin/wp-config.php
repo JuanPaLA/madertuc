@@ -34,7 +34,7 @@ define('ENVIRONMENT', getenv('ENVIRONMENT') ?: 'PRODUCTION');
 
 define('PUBLIC_URL', ENVIRONMENT === 'DEVELOPMENT'
 	? 'http://localhost:8080'
-	: 'http://3.89.24.134:8080/');
+	: 'http://34.201.100.139:8080/');
 
 
 /**#@+

@@ -11,7 +11,9 @@ use OPTIMIZER\Api\core\orders\domain\Optimizations;
 use OPTIMIZER\Api\core\orders\domain\Optimizer;
 use OPTIMIZER\Api\core\orders\domain\OrderRender;
 use OPTIMIZER\Api\core\orders\domain\Orders;
-use OPTIMIZER\Api\core\orders\domain\PHPOfficeOrderReader;
+use OPTIMIZER\Api\core\orders\domain\OrderWriter;
+use OPTIMIZER\Api\core\orders\infrastructure\PHPOfficeOrderReader;
+use OPTIMIZER\Api\core\orders\infrastructure\PHPOfficeOrderWriter;
 use OPTIMIZER\Api\core\orders\infrastructure\RemoteOptimizer;
 use OPTIMIZER\Api\core\orders\infrastructure\WPDBOptimizations;
 use OPTIMIZER\Api\core\orders\infrastructure\WPDBOrders;
@@ -24,6 +26,7 @@ class Core {
     public readonly OrderRender $pdfService;
     public PHPOfficeOrderReader $orderReader;
 	private MigrationRunner $migration_runner;
+	public readonly OrderWriter $orderWriter;
 
 	public function __construct() {
         $this->orders = new WPDBOrders();
@@ -32,6 +35,7 @@ class Core {
         $this->pdfService = new RemoteOrderPDF();
         $this->orderReader = new PHPOfficeOrderReader();
 		$this->migration_runner = new MigrationRunner();
+		$this->orderWriter = new PHPOfficeOrderWriter();
 		$this->migration_runner->run();
     }
 

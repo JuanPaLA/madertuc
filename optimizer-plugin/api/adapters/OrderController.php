@@ -23,7 +23,29 @@ class OrderController {
         add_action( 'wp_ajax_upload_order_file', [ $this, 'handleUploadOrderFile' ] );
         add_action( 'wp_ajax_nopriv_upload_order_file', [ $this, 'handleUploadOrderFile' ] );
 	    add_action('wp_ajax_download_order_template', [$this, 'handleDownloadOrderTemplate']);
+	    add_action('wp_ajax_download_order_file', [$this, 'handleDownloadOrderFile']);
     }
+
+	#[NoReturn] public function handleDownloadOrderFile(): void {
+		$order_id = $_GET['order_id'] ?? null;
+
+		if (!$order_id) {
+			wp_send_json_error(['message' => 'Missing order_id'], 400);
+			exit;
+		}
+
+		$orderData = $this->core->getOrderData()->execute($order_id);
+
+		$order_file = $this->core->orderWriter->write($orderData->order);
+
+		// Output as Excel file for download
+		header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+		header('Content-Disposition: attachment; filename="order-'.$order_id.'.xlsx"');
+		header('Content-Length: ' . filesize($order_file));
+		readfile($order_file);
+		exit;
+	}
+
 
 	#[NoReturn] public function handleDownloadOrderTemplate(): void {
 		$template_path = plugin_dir_path(__FILE__) . '../../statics/order-template.xlsx';

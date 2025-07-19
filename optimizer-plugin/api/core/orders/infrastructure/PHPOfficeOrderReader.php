@@ -1,9 +1,11 @@
 <?php
 
-namespace OPTIMIZER\Api\core\orders\domain;
+namespace OPTIMIZER\Api\core\orders\infrastructure;
 
 use OPTIMIZER\Api\core\orders\domain\dtos\OrderDto;
 use OPTIMIZER\Api\core\orders\domain\dtos\RowDto;
+use OPTIMIZER\Api\core\orders\domain\OrderReader;
+use OPTIMIZER\Api\core\orders\domain\ProjectConfig;
 use PhpOffice\PhpSpreadsheet\IOFactory;
 use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
 
