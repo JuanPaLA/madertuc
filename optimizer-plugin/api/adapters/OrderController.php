@@ -38,11 +38,11 @@ class OrderController {
 
 		$order_file = $this->core->orderWriter->write($orderData->order);
 
-		// Output as Excel file for download
 		header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
 		header('Content-Disposition: attachment; filename="order-'.$order_id.'.xlsx"');
 		header('Content-Length: ' . filesize($order_file));
 		readfile($order_file);
+
 		exit;
 	}
 

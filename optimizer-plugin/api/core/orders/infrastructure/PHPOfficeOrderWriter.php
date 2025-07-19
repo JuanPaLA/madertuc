@@ -27,7 +27,7 @@ class PHPOfficeOrderWriter implements OrderWriter {
 		$this->writeOrderRows($order);
 
 		$tempDir = sys_get_temp_dir();
-		$tempFileWithExtension = $tempDir . DIRECTORY_SEPARATOR . 'order_' . uniqid() . '.xlsx';
+		$tempFileWithExtension = $tempDir . DIRECTORY_SEPARATOR . 'OPTIMIZACIÓN_' . $order->getCustomerName() . '.xlsx';
 		$writer = IOFactory::createWriter($this->spreadsheet, 'Xlsx');
 		$writer->save($tempFileWithExtension);
 
