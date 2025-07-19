@@ -35,11 +35,13 @@ class CreateOrderViewModel extends DefaultViewModel {
         this.notifyObservers()
     }
 
-    /**
-     * @param {string} value
-     */
     setProjectName(value) {
-        this.projectName = value;
+        this.projectName = this.toSafeFilename(value);
+        this.notifyObservers();
+    }
+
+    setCustomerName(value) {
+        this.customerName = this.toSafeFilename(value);
         this.notifyObservers();
     }
 
@@ -72,14 +74,6 @@ class CreateOrderViewModel extends DefaultViewModel {
      */
     setCustomerNID(value) {
         this.customerNid = value
-        this.notifyObservers()
-    }
-
-    /**
-     * @param {string} value
-     */
-    setCustomerName(value) {
-        this.customerName = value
         this.notifyObservers()
     }
 
@@ -300,4 +294,16 @@ class CreateOrderViewModel extends DefaultViewModel {
         }
         return row
     }
+
+    /**
+     * Replace all symbols and accented letters with safe ASCII, then strip any disallowed file characters.
+     * Allows only a-z, A-Z, 0-9, _ and -
+     */
+    toSafeFilename(str) {
+        let s = str.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+        s = s.replace(/[^a-zA-Z0-9_-]/g, "_");
+        s = s.replace(/_+/g, "_").replace(/^_+|_+$/g, "");
+        return s;
+    }
+
 }
