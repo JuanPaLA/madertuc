@@ -187,6 +187,14 @@ class OrderController {
                 ["message" => "parameter error {$e->getMessage()}"],
                 403,
             );
+        } catch (\Throwable $e) {
+	        wp_send_json_error(
+		        [
+					"message" => "Optimización no resulta. Intenta reducir la carga de la orden.",
+					"error" => "parameter error {$e->getMessage()}"
+		        ],
+		        404,
+	        );
         }
     }
 

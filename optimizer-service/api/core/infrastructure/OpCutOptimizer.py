@@ -17,9 +17,8 @@ class OpCutOptimizer(Optimizer):
 
     def calculate(self, settings: OptimizationSettings, pieces: List[Piece]) -> Optional[Result]:
         items = make_items_from_pieces(pieces)
-        print(items)
         result = None
-        max_panels = 15
+        max_panels = 100
         for attempt in range(1, max_panels):
             panels = [Panel(str(i + 1), width=settings.width, height=settings.height) for i in range(attempt)]
             params = Params(cut_width=settings.cutting_edge, items=items, min_initial_usage=True, panels=panels)
@@ -30,15 +29,13 @@ class OpCutOptimizer(Optimizer):
                 print(f"Attempt {attempt}: UnresolvableError, trying with more panels.")
                 continue
             except Exception as e:
+                logging.error(f"Error during calculation on attempt {attempt}: {type(e).__name__}: {e}", exc_info=True)
                 if str(e) == "result is done":
                     print(f"Attempt {attempt}: result is done, trying with more panels.")
                     print(result)
                     continue
                 print(f"Unexpected error during calculation: {str(e)}")
                 raise
-
-        logging.info("result")
-        logging.info(result)
         if result is None:
             raise common.UnresolvableError(f"Could not resolve with up to {max_panels} panels.")
         return result
