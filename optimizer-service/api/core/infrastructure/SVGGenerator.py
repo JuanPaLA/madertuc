@@ -53,6 +53,9 @@ class SVGGenerator:
                 original_width,
                 panel_height
             )
+            self._draw_margin_zones(svg, panel_width, panel_height, filled_margin)
+
+            self._draw_original_board_outline(svg, panel_width, panel_height, filled_margin)
 
             self._add_hatch_pattern(svg)
 
@@ -88,7 +91,6 @@ class SVGGenerator:
             'preserveAspectRatio': "xMidYMid meet"
         })
 
-        # Draw external red border (frame)
         ElementTree.SubElement(svg, 'rect', {
             'x': "0",
             'y': "0",
@@ -132,6 +134,62 @@ class SVGGenerator:
             'fill': 'none',
             'stroke': 'black',
             'stroke-width': str(board_border_stroke)
+        })
+
+    def _draw_original_board_outline(self, svg, panel_width, panel_height, filled_margin):
+        margin = self.margin
+        x = margin - filled_margin
+        y = margin - filled_margin
+        width = panel_width + 2 * filled_margin
+        height = panel_height + 2 * filled_margin
+        ElementTree.SubElement(svg, 'rect', {
+            'x': str(x),
+            'y': str(y),
+            'width': str(width),
+            'height': str(height),
+            'fill': 'none',
+            'stroke': 'black',
+            'stroke-width': '2',
+        })
+
+
+    def _draw_margin_zones(self, svg, panel_width, panel_height, filled_margin):
+        margin = self.margin
+        # Top margin
+        ElementTree.SubElement(svg, 'rect', {
+            'x': str(margin),
+            'y': str(margin - filled_margin),
+            'width': str(panel_width),
+            'height': str(filled_margin),
+            'fill': '#808000',
+            'stroke': 'none'
+        })
+        # Bottom margin
+        ElementTree.SubElement(svg, 'rect', {
+            'x': str(margin),
+            'y': str(margin + panel_height),
+            'width': str(panel_width),
+            'height': str(filled_margin),
+            'fill': '#808000',
+            'stroke': 'none'
+        })
+        # Left margin
+        ElementTree.SubElement(svg, 'rect', {
+            'x': str(margin - filled_margin),
+            'y': str(margin),
+            'width': str(filled_margin),
+            'height': str(panel_height),
+            'fill': '#808000',
+            'stroke': 'none'
+        })
+        # Right margin
+        ElementTree.SubElement(svg, 'rect', {
+            'x': str(margin + panel_width),
+            'y': str(margin),
+            'width': str(filled_margin),
+            'height': str(panel_height),
+            'fill': '#808000',
+            'stroke': 'none'
         })
 
     def _draw_panel_height_dimension(self, svg, panel_height, filled_margin, original_height, panel_width, font_size=90):
