@@ -20,8 +20,10 @@ class OpCutOptimizer(Optimizer):
         result = None
         max_panels = 100
         for attempt in range(1, max_panels):
-            panels = [Panel(str(i + 1), width=settings.width, height=settings.height) for i in range(attempt)]
-            params = Params(cut_width=settings.cutting_edge, items=items, min_initial_usage=True, panels=panels)
+            panel_width = settings.usable_width
+            panel_height = settings.usable_height
+            panels = [Panel(str(i + 1), width=panel_width, height=panel_height) for i in range(attempt)]
+            params = Params(cut_width=settings.cut_width, items=items, min_initial_usage=False, panels=panels)
             try:
                 result = calculate(method=Method.FORWARD_GREEDY, params=params)
                 return result

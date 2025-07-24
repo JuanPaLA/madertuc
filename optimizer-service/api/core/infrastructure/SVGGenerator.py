@@ -15,11 +15,13 @@ DRAW_HEIGHT = A4_HEIGHT_PT * 1.0 #0.7
 
 class SVGGenerator:
     def __init__(self):
+        self.stroke = None
+        self.margin = 200
         self.scale = None
 
-    def generate(self, pieces: List[Piece], result: Result, stroke: float, base_color: str) -> dict[str, str]:
+    def generate(self, pieces: List[Piece], result: Result, stroke: float, base_color: str, filled_margin: int) -> dict[str, str]:
         svg_collection = {}
-
+        self.stroke = 1
         for panel in result.params.panels:
             panel_id = str(panel.id)
             panel_width = panel.width
@@ -32,20 +34,42 @@ class SVGGenerator:
             scale = min(scale_x, scale_y)
             self.scale = scale
             
-            svg = self.createSVGContainerFromPanel(panel_height, panel_width, scale)
+            svg = self.create_panel_container(panel_height, panel_width, scale)
+
+            original_height = panel_height + filled_margin * 2
+            self._draw_panel_height_dimension(
+                svg,
+                panel_height,
+                filled_margin,
+                original_height,
+                panel_width
+            )
+
+            original_width = panel_width + filled_margin * 2
+            self._draw_panel_width_dimension(
+                svg,
+                panel_width,
+                filled_margin,
+                original_width,
+                panel_height
+            )
 
             self._add_hatch_pattern(svg)
 
-            self._render_board(svg, panel_width, panel_height, stroke)
+            self.render_panel(svg, panel_width, panel_height, self.stroke)
+
+            # self._draw_panel_title( svg=svg,panel_id=panel.id,width=panel_width,height=panel_height,x=self.margin,  # left marginy=self.margin - 60,  # move header 60 units above panel, adjust as neededfont_size=140,  # big & visiblelabel="Placa Entera")
 
             used_in_panel = [u for u in result.used if u.panel.id == panel.id]
             unused_in_panel = [u for u in result.unused if u.panel.id == panel.id]
 
             for used in used_in_panel:
                 piece = piece_lookup.get(used.item.id)
+                pass
                 self._draw_used_item(svg, used, piece, stroke, base_color)
 
             for unused in unused_in_panel:
+                pass
                 self._draw_unused_area(svg, unused)
 
             svg_for_panel = self._prettify(svg)
@@ -54,19 +78,40 @@ class SVGGenerator:
 
         return svg_collection
 
-    def createSVGContainerFromPanel(self, panel_height, panel_width, scale):
+    def create_panel_container(self, panel_height, panel_width, scale):
+        margin = self.margin
         svg = ElementTree.Element('svg', {
             'xmlns': "http://www.w3.org/2000/svg",
-            'width': f"{panel_width * scale}",
-            'height': f"{panel_height * scale + 30}",  # Add margin for title
-            'viewBox': f"0 -30 {panel_width} {panel_height + 30}",  # Shift viewBox
+            'width': f"{(panel_width + 2 * margin) * scale}",
+            'height': f"{(panel_height + 2 * margin) * scale}",
+            'viewBox': f"0 0 {panel_width + 2 * margin} {panel_height + 2 * margin}",
             'preserveAspectRatio': "xMidYMid meet"
         })
+
+        # Draw external red border (frame)
+        ElementTree.SubElement(svg, 'rect', {
+            'x': "0",
+            'y': "0",
+            'width': str(panel_width + 2 * margin),
+            'height': str(panel_height + 2 * margin),
+            'fill': "none",
+            'stroke': "none",
+            'stroke-width': "4"
+        })
+
         return svg
 
-    def _draw_panel_title(self, svg, panel_id: int, width: float, height: float,
-                          x: float = 0, y: float = -20, font_size: int = 124,
-                          label: str = "Placa Entera"):
+    def _draw_panel_title(
+            self,
+            svg,
+            panel_id: str,
+            width: float,
+            height: float,
+            x: float,
+            y=int,  # 40 units above the panel
+            font_size=50,  # adjust as needed for scale
+            label="Placa Entera"  # or a custom label per panel
+    ):
         title_text = f"{panel_id} de {int(width)} x {int(height)}  {label}"
         ElementTree.SubElement(svg, 'text', {
             'x': str(x),
@@ -77,10 +122,11 @@ class SVGGenerator:
             'font-weight': 'bold'
         }).text = title_text
 
-    def _render_board(self, svg, width: float, height: float, board_border_stroke: float):
+    def render_panel(self, svg, width: float, height: float, board_border_stroke: float):
+        margin = self.margin
         ElementTree.SubElement(svg, 'rect', {
-            'x': "0",
-            'y': "0",
+            'x': str(margin),
+            'y': str(margin),
             'width': str(width),
             'height': str(height),
             'fill': 'none',
@@ -88,9 +134,115 @@ class SVGGenerator:
             'stroke-width': str(board_border_stroke)
         })
 
+    def _draw_panel_height_dimension(self, svg, panel_height, filled_margin, original_height, panel_width, font_size=90):
+        margin = self.margin
+        tail_length = 40  # Length of the horizontal ticks
+        offset = 60  # How far outside the panel the dimension goes
+
+        # x position: just outside the right edge
+        x = margin + panel_width + offset
+        y_top = margin
+        y_bottom = margin + panel_height
+
+        # Draw main vertical dimension line
+        ElementTree.SubElement(svg, 'line', {
+            'x1': str(x),
+            'y1': str(y_top),
+            'x2': str(x),
+            'y2': str(y_bottom),
+            'stroke': 'black',
+            'stroke-width': '4'
+        })
+
+        # Draw tails at both ends
+        ElementTree.SubElement(svg, 'line', {
+            'x1': str(x - tail_length / 2),
+            'y1': str(y_top),
+            'x2': str(x + tail_length / 2),
+            'y2': str(y_top),
+            'stroke': 'black',
+            'stroke-width': '4'
+        })
+        ElementTree.SubElement(svg, 'line', {
+            'x1': str(x - tail_length / 2),
+            'y1': str(y_bottom),
+            'x2': str(x + tail_length / 2),
+            'y2': str(y_bottom),
+            'stroke': 'black',
+            'stroke-width': '4'
+        })
+
+        # Rotated dimension text, positioned to the right
+        cota_text = f" {int(original_height)} - {int(filled_margin * 2)} = {int(panel_height)}"
+        text_gap = 65  # Space to the right of the vertical line
+        text_x = x + text_gap
+        text_y = y_top + panel_height / 2
+        ElementTree.SubElement(svg, 'text', {
+            'x': str(text_x),
+            'y': str(text_y),
+            'fill': 'black',
+            'font-size': str(font_size),
+            'font-family': 'Arial',
+            'text-anchor': 'middle',
+            'alignment-baseline': 'middle',
+            'transform': f'rotate(+90 {text_x},{text_y})'
+        }).text = cota_text
+
+    def _draw_panel_width_dimension(self, svg, panel_width, filled_margin, original_width, panel_height, font_size=90):
+        margin = self.margin
+        tail_length = 40  # Length of the vertical ticks
+        offset = 60  # How far outside the panel the dimension goes
+
+        # y position: just outside the bottom edge
+        y = margin + panel_height + offset
+        x_left = margin
+        x_right = margin + panel_width
+
+        # Draw main horizontal dimension line
+        ElementTree.SubElement(svg, 'line', {
+            'x1': str(x_left),
+            'y1': str(y),
+            'x2': str(x_right),
+            'y2': str(y),
+            'stroke': 'black',
+            'stroke-width': '4'
+        })
+
+        # Draw tails ("|") at both ends
+        ElementTree.SubElement(svg, 'line', {
+            'x1': str(x_left),
+            'y1': str(y - tail_length / 2),
+            'x2': str(x_left),
+            'y2': str(y + tail_length / 2),
+            'stroke': 'black',
+            'stroke-width': '4'
+        })
+        ElementTree.SubElement(svg, 'line', {
+            'x1': str(x_right),
+            'y1': str(y - tail_length / 2),
+            'x2': str(x_right),
+            'y2': str(y + tail_length / 2),
+            'stroke': 'black',
+            'stroke-width': '4'
+        })
+
+        # Dimension text (centered below the line)
+        cota_text = f"{int(panel_width)} + {int(filled_margin * 2)} = {int(original_width)}"
+        text_x = x_left + panel_width / 2
+        text_y = y + font_size + 10  # space below the line
+        ElementTree.SubElement(svg, 'text', {
+            'x': str(text_x),
+            'y': str(text_y),
+            'fill': 'black',
+            'font-size': str(font_size),
+            'font-family': 'Arial',
+            'text-anchor': 'middle',
+            'alignment-baseline': 'middle'
+        }).text = cota_text
+
     def _draw_used_item(self, svg, used: Used, piece: Piece, stroke: float, color: str):
-        x = used.x
-        y = used.y
+        x = used.x + self.margin
+        y = used.y + self.margin
         width = used.item.height if used.rotate else used.item.width
         height = used.item.width if used.rotate else used.item.height
 
@@ -101,7 +253,7 @@ class SVGGenerator:
             'height': str(height),
             'fill': 'none',
             'stroke': color,
-            'stroke-width': str(stroke),
+            'stroke-width': str(self.stroke),
             'data-piece-id': str(piece.id),
             'data-used-id': str(used.item.id),
             'data-rotated': str(used.rotate).lower(),
@@ -162,8 +314,8 @@ class SVGGenerator:
                 })
 
     def _label_used_item_id(self, svg, used: Used, piece: Piece):
-        label_x = used.x + 1
-        label_y = used.y + 5
+        label_x = used.x + 1 + self.margin
+        label_y = used.y + 5 + self.margin
         row_id = f"({piece.rowId})"
 
         font_size = self.get_font_scale(piece)
@@ -182,8 +334,8 @@ class SVGGenerator:
     def _label_used_item_dimensions(self, svg, used: Used, padding: float = 4.0):
         width = used.item.height if used.rotate else used.item.width
         height = used.item.width if used.rotate else used.item.height
-        x = used.x
-        y = used.y
+        x = used.x + self.margin
+        y = used.y + self.margin
 
         font_size = max(40, int(min(width, height) / 10))
 
@@ -199,8 +351,8 @@ class SVGGenerator:
             'class': 'dimension-label'
         }).text = f"{width:.2f}"
 
-        # Height label — left center, rotated, with padding from left
-        height_x_position = x + width - padding*5  # Position near the right edge with padding
+        # Height label — right center, rotated -90deg, with padding from right
+        height_x_position = x + width - padding * 5  # Position near the right edge with padding
         ElementTree.SubElement(svg, 'text', {
             'x': str(height_x_position),
             'y': str(y + height / 2),  # Vertical center of the rectangle
@@ -210,14 +362,17 @@ class SVGGenerator:
             'font-weight': 'bold',
             'text-anchor': 'middle',
             'alignment-baseline': 'middle',
-            'transform': f"rotate(-90 {height_x_position},{y + height / 2})",  # Rotate around the right side position
+            'transform': f"rotate(-90 {height_x_position},{y + height / 2})",
             'class': 'dimension-label'
         }).text = f"{height:.2f}"
 
     def _draw_unused_area(self, svg, unused: Unused, stroke: float = 1.0):
+        x = unused.x + self.margin
+        y = unused.y + self.margin
+        stroke = self.stroke
         ElementTree.SubElement(svg, 'rect', {
-            'x': str(unused.x),
-            'y': str(unused.y),
+            'x': str(x),
+            'y': str(y),
             'width': str(unused.width),
             'height': str(unused.height),
             'fill': 'url(#diagonalHatch)',

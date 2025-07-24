@@ -24,7 +24,7 @@ class RemoteOptimizer implements Optimizer {
                 'settings' => [
                     'width' => $settings->width,
                     'height' => $settings->height,
-                    'board_margin' => 14,
+                    'margin' => $settings->margin,
                     'cut_width' => $settings->cut_width
                 ],
                 'items' => CutItem::fromRows($rows)

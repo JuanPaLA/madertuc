@@ -6,7 +6,8 @@ class OptimizationSettings {
     public function __construct(
         public readonly int $width = 1830,
         public readonly int $height = 2600,
-        public readonly float $cut_width = 0.3,
+        public readonly float $cut_width = 5,
+        public readonly float $margin = 5,
     ) {
     }
 }

@@ -25,8 +25,9 @@ class Calculate:
         images = self.generator.generate(
             pieces=request.pieces,
             result=optimization,
-            stroke=request.settings.cutting_edge,
-            base_color="black"
+            stroke=request.settings.cut_width,
+            base_color="black",
+            filled_margin=request.settings.margin
         )
 
         return CalculateResponse(optimization, images)
