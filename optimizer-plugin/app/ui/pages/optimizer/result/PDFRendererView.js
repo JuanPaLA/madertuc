@@ -34,7 +34,7 @@ class PDFRendererView {
                     td, th { border: 1px solid #000; padding: 4px; }
                     .page { width: 100%; min-height: 100vh; box-sizing: border-box; page-break-after: always; }
                     .page:last-child { page-break-after: auto; }
-                    .svg-panel { padding: 10mm; }
+                    .svg-panel { padding: 10mm; max-height: 50vh; margin-top: -90px; }
                     .svg-panel h3 { font-size: 18px; text-align: center; margin-bottom: 15px; }
                     .svg-panel svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
                 </style>
