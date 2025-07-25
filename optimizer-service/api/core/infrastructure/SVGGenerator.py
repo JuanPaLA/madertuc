@@ -53,6 +53,9 @@ class SVGGenerator:
                 original_width,
                 panel_height
             )
+
+            self._draw_corner_margin_guides(svg, panel_width, panel_height, filled_margin)
+
             self._draw_margin_zones(svg, panel_width, panel_height, filled_margin)
 
             self._draw_original_board_outline(svg, panel_width, panel_height, filled_margin)
@@ -123,6 +126,53 @@ class SVGGenerator:
             'font-weight': 'bold'
         }).text = title_text
 
+    def _draw_corner_margin_guides(self, svg, panel_width, panel_height, filled_margin):
+        margin = self.margin
+        dash_length = 100
+
+        # Each corner: (x, y) = (margin, margin), etc.
+        corners = [
+            (margin, margin),  # Top-left
+            (margin + panel_width, margin),  # Top-right
+            (margin, margin + panel_height),  # Bottom-left
+            (margin + panel_width, margin + panel_height)  # Bottom-right
+        ]
+
+        for (x, y) in corners:
+            # X-direction: right (if on left edge), left (if on right edge)
+            if x == margin:
+                x2 = x - dash_length
+            else:
+                x2 = x + dash_length
+
+            # Y-direction: down (if on top edge), up (if on bottom edge)
+            if y == margin:
+                y2 = y - dash_length
+            else:
+                y2 = y + dash_length
+
+            # Horizontal dashed line
+            ElementTree.SubElement(svg, 'line', {
+                'x1': str(x),
+                'y1': str(y),
+                'x2': str(x2),
+                'y2': str(y),
+                'stroke': 'tomato',
+                'stroke-width': '2',
+                'stroke-dasharray': '8,6'  # You can adjust the pattern
+            })
+
+            # Vertical dashed line
+            ElementTree.SubElement(svg, 'line', {
+                'x1': str(x),
+                'y1': str(y),
+                'x2': str(x),
+                'y2': str(y2),
+                'stroke': 'tomato',
+                'stroke-width': '2',
+                'stroke-dasharray': '8,6'
+            })
+
     def render_panel(self, svg, width: float, height: float, board_border_stroke: float):
         margin = self.margin
         ElementTree.SubElement(svg, 'rect', {
@@ -160,7 +210,7 @@ class SVGGenerator:
             'y': str(margin - filled_margin),
             'width': str(panel_width),
             'height': str(filled_margin),
-            'fill': '#808000',
+            'fill': 'bisque',
             'stroke': 'none'
         })
         # Bottom margin
@@ -169,7 +219,7 @@ class SVGGenerator:
             'y': str(margin + panel_height),
             'width': str(panel_width),
             'height': str(filled_margin),
-            'fill': '#808000',
+            'fill': 'bisque',
             'stroke': 'none'
         })
         # Left margin
@@ -178,7 +228,7 @@ class SVGGenerator:
             'y': str(margin),
             'width': str(filled_margin),
             'height': str(panel_height),
-            'fill': '#808000',
+            'fill': 'bisque',
             'stroke': 'none'
         })
         # Right margin
@@ -187,7 +237,7 @@ class SVGGenerator:
             'y': str(margin),
             'width': str(filled_margin),
             'height': str(panel_height),
-            'fill': '#808000',
+            'fill': 'bisque',
             'stroke': 'none'
         })
 
@@ -440,13 +490,15 @@ class SVGGenerator:
             'class': 'unused'
         })
 
-        # Draw the label, e.g., (s1)
-        if idx is not None and unused.height > 40 and unused.height > 40:
-            font_size = 32  # Adjust size as needed for visibility
+        if idx is not None and unused.height > 30 and unused.width > 30:
+            font_size = 30
             label_text = f"(s{idx})"
-            # Place at top-left with a margin, or center if you prefer
-            label_x = x + 10
-            label_y = y + font_size + 2
+            padding = 6  # pixels of margin from the border
+
+            # Bottom-right inside the rectangle
+            label_x = x + unused.width - padding
+            label_y = y + unused.height - padding
+
             ElementTree.SubElement(svg, 'text', {
                 'x': str(label_x),
                 'y': str(label_y),
@@ -454,7 +506,10 @@ class SVGGenerator:
                 'font-size': str(font_size),
                 'font-family': 'Arial',
                 'font-weight': 'bold',
-                'class': 'unused-label'
+                'class': 'unused-label',
+                'text-anchor': 'end',  # right-justify to x
+                'alignment-baseline': 'baseline'  # baseline at y
+                # You could use 'bottom' if you are sure of SVG 2 support
             }).text = label_text
 
     def _add_hatch_pattern(self, svg):
