@@ -238,3 +238,7 @@
     transform: translateY(-2px) scale(1.03);
     outline: none;
 }
+
+tr.highlighted {
+    background: #ffeaa7 !important; /* or whatever */
+}

@@ -12,7 +12,7 @@ class ResultOrderViewModel extends DefaultViewModel {
         this.order = order
         this.optimization = optimization
         this.isLoading = false
-
+        this.hoveredRowId = null
         this._addObserver(() => view.update(this))
     }
 
@@ -22,5 +22,10 @@ class ResultOrderViewModel extends DefaultViewModel {
     setLoading(value) {
         this.isLoading = value
         this.notifyObservers()
+    }
+
+    setHoveredRowId(rowId) {
+        this.hoveredRowId = rowId;
+        this.notifyObservers(); // Will update all interested views
     }
 }

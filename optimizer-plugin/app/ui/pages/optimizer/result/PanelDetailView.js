@@ -30,7 +30,7 @@ class PanelDetailView {
                 rowMap[rowId] = (rowMap[rowId] || 0) + 1;
             });
 
-            this.#renderPanelTableDetails(panelId, rowMap, panelCuts, panelUsedRows);
+            this.#renderPanelTableDetails(panelId, rowMap, panelCuts, panelUsedRows, model.hoveredRowId);
 
             const panel = model.optimization.panels.find(p => p.panelId === panelId);
 
@@ -62,8 +62,9 @@ class PanelDetailView {
      * @param {Map} rowMap
      * @param {Cut[]} panelCuts
      * @param {Piece[]} panelUsedRows
+     * @param {number|null} hoveredRowId
      */
-    #renderPanelTableDetails(panelId, rowMap, panelCuts, panelUsedRows) {
+    #renderPanelTableDetails(panelId, rowMap, panelCuts, panelUsedRows, hoveredRowId) {
         const tableBodyDetails = jQuery(`#panel-details-${panelId}`).find('tbody');
         for (const rowId in rowMap) {
             const rowCount = rowMap[rowId]
@@ -73,8 +74,10 @@ class PanelDetailView {
             let edgeClasses = this.#getEdgeVisualizationClasses(rowPiece);
             let visualization = `<div class="${edgeClasses}" ></div>`;
 
+            let highlightedClass = parseInt(rowId) === hoveredRowId ? 'highlighted' : ''
+
             tableBodyDetails.append(`
-                <tr>                            
+                <tr class="${highlightedClass}">                              
                     <td>${visualization}</td>
                     <td>(${rowId})</td>
                     <td>${rowCount}</td>

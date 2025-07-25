@@ -147,6 +147,14 @@ class ResultOrderView extends DefaultView {
             panel.append(panelContent);
 
             this.nodes.resultList.append(panel);
+
+            const panelSvgSelector = `#panel-${panelId} svg`;
+
+            jQuery(panelSvgSelector).on('mouseleave', () => {
+                this.presenter.setHoveredRowId(null);
+            });
+
+            this.#setupSVGHoverListenersForPanel(panelId);
         });
     }
 
@@ -184,7 +192,46 @@ class ResultOrderView extends DefaultView {
         }
     }
 
+    /**
+     * Sets up hover listeners for used rectangles in the SVG
+     */
+    #setupSVGHoverListeners() {
+        let presenter = this.presenter
+        this.nodes.resultList.on('click', '.used', function(event) {
+            console.log(event)
+        })
+        this.nodes.resultList.on('mouseenter', '.used', function(event) {
+            const usedId = jQuery(this).attr('data-row-id');
+            presenter.setHoveredRowId(parseInt(usedId));
+        });
+
+        this.nodes.resultList.on('mouseleave', '.used', function(event) {
+            presenter.setHoveredRowId(null);
+        });
+    }
+
+    /**
+     * Sets up hover listeners for used rectangles in a specific SVG
+     * Call this after renderOptimizationResults()
+     */
+    #setupSVGHoverListenersForPanel(panelId) {
+        const panelSelector = `#panel-${panelId} .used`;
+        let presenter = this.presenter
+        this.nodes.resultList.on('click', '.used', function(event) {
+            console.log(event)
+        })
+        jQuery(panelSelector).on('mouseenter', function(event) {
+            const usedId = jQuery(this).attr('data-row-id');
+            presenter.setHoveredRowId(parseInt(usedId));
+        });
+
+        jQuery(panelSelector).on('mouseleave', function(event) {
+            presenter.setHoveredRowId(null);
+        });
+    }
+
     #setupListeners() {
         this.nodes.headerPrintButton.on('click', this.#handlePrintButton.bind(this))
+        this.#setupSVGHoverListeners();
     }
 }

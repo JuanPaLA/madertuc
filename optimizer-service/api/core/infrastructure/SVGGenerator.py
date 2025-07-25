@@ -309,11 +309,12 @@ class SVGGenerator:
             'y': str(y),
             'width': str(width),
             'height': str(height),
-            'fill': 'none',
+            'fill': 'transparent',
             'stroke': color,
             'stroke-width': str(self.stroke),
             'data-piece-id': str(piece.id),
             'data-used-id': str(used.item.id),
+            'data-row-id': str(piece.rowId),
             'data-rotated': str(used.rotate).lower(),
             'class': 'used'
         })

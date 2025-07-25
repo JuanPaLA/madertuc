@@ -11,4 +11,8 @@ class ResultOrderPresenter {
         this.#model = new ResultOrderViewModel(this.view, order, optimization)
         this.#model.notifyObservers()
     }
+
+    setHoveredRowId(rowId) {
+        this.#model.setHoveredRowId(rowId)
+    }
 }

@@ -27,9 +27,9 @@ class OptimizeController(BaseController):
         width = settings_data.get("width", 0)
         height = settings_data.get("height", 0)
         cut_width = settings_data.get("cut_width", 0.5)
-        margin = settings_data.get("margin", 5)
+        margin = settings_data.get("filled_margin", 5)
 
-        settings = OptimizationSettings(width=width, height=height, cut_width=cut_width, margin=margin)
+        settings = OptimizationSettings(width=width, height=height, cut_width=cut_width, filled_margin=margin)
         request_ = CalculateRequest(settings, pieces)
 
         response = self.core.calculate().execute(request_)  # Expected to be a CalculateResponse instance
