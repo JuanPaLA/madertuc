@@ -14,6 +14,7 @@ class UnUsed {
         this.panelId = panelId;
         this.x = x;
         this.y = y;
+        this.key = `${panelId}_${x}_${y}`
     }
 
     /**

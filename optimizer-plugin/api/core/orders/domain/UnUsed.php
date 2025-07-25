@@ -3,6 +3,7 @@
 namespace OPTIMIZER\Api\core\orders\domain;
 
 class UnUsed {
+	public readonly string $key;
     public function __construct(
         public readonly int $height,
         public readonly int $width,
@@ -10,7 +11,9 @@ class UnUsed {
         public readonly int $x,
         public readonly int $y,
     ) {
+		$this->key = "{$this->panelId}_{$this->x}_{$this->y}";
     }
+
 
     /**
      * @param array $payload

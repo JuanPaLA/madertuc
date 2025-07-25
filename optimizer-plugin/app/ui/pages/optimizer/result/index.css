@@ -239,6 +239,8 @@
     outline: none;
 }
 
-tr.highlighted {
+tr.highlighted, .highlighted {
     background: #ffeaa7 !important; /* or whatever */
+    padding: 3px;
+    font-weight: 700;
 }

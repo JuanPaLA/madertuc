@@ -71,9 +71,8 @@ class SVGGenerator:
                 pass
                 self._draw_used_item(svg, used, piece, stroke, base_color)
 
-            for unused in unused_in_panel:
-                pass
-                self._draw_unused_area(svg, unused)
+            for idx, unused in enumerate(unused_in_panel, start=1):
+                self._draw_unused_area(svg, unused, stroke, idx)
 
             svg_for_panel = self._prettify(svg)
 
@@ -425,7 +424,7 @@ class SVGGenerator:
             'class': 'dimension-label'
         }).text = f"{height:.2f}"
 
-    def _draw_unused_area(self, svg, unused: Unused, stroke: float = 1.0):
+    def _draw_unused_area(self, svg, unused: Unused, stroke: float = 1.0, idx: int = None):
         x = unused.x + self.margin
         y = unused.y + self.margin
         stroke = self.stroke
@@ -437,7 +436,26 @@ class SVGGenerator:
             'fill': 'url(#diagonalHatch)',
             'stroke': 'black',
             'stroke-width': str(stroke),
+            'data-unused-key': f"{str(unused.panel.id)}_{int(unused.x)}_{int(unused.y)}",
+            'class': 'unused'
         })
+
+        # Draw the label, e.g., (s1)
+        if idx is not None and unused.height > 40 and unused.height > 40:
+            font_size = 32  # Adjust size as needed for visibility
+            label_text = f"(s{idx})"
+            # Place at top-left with a margin, or center if you prefer
+            label_x = x + 10
+            label_y = y + font_size + 2
+            ElementTree.SubElement(svg, 'text', {
+                'x': str(label_x),
+                'y': str(label_y),
+                'fill': 'black',
+                'font-size': str(font_size),
+                'font-family': 'Arial',
+                'font-weight': 'bold',
+                'class': 'unused-label'
+            }).text = label_text
 
     def _add_hatch_pattern(self, svg):
         defs = ElementTree.SubElement(svg, 'defs')

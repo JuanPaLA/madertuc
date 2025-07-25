@@ -208,6 +208,15 @@ class ResultOrderView extends DefaultView {
         this.nodes.resultList.on('mouseleave', '.used', function(event) {
             presenter.setHoveredRowId(null);
         });
+
+        this.nodes.resultList.on('mouseenter', '.unused', function(event) {
+            const unUsedKey = jQuery(this).attr('data-unused-key');
+            presenter.setHoveredUnUsedKey(unUsedKey)
+        });
+
+        this.nodes.resultList.on('mouseleave', '.used', function(event) {
+            presenter.setHoveredUnUsedKey(null)
+        });
     }
 
     /**
@@ -215,18 +224,26 @@ class ResultOrderView extends DefaultView {
      * Call this after renderOptimizationResults()
      */
     #setupSVGHoverListenersForPanel(panelId) {
-        const panelSelector = `#panel-${panelId} .used`;
+        const usedSelector = `#panel-${panelId} .used`;
+        const unUsedSelector = `#panel-${panelId} .unused`;
         let presenter = this.presenter
-        this.nodes.resultList.on('click', '.used', function(event) {
-            console.log(event)
-        })
-        jQuery(panelSelector).on('mouseenter', function(event) {
+
+        jQuery(usedSelector).on('mouseenter', function(event) {
             const usedId = jQuery(this).attr('data-row-id');
             presenter.setHoveredRowId(parseInt(usedId));
         });
 
-        jQuery(panelSelector).on('mouseleave', function(event) {
+        jQuery(usedSelector).on('mouseleave', function(event) {
             presenter.setHoveredRowId(null);
+        });
+
+        jQuery(unUsedSelector).on('mouseenter', function(event) {
+            const unUsedKey = jQuery(this).attr('data-unused-key');
+            presenter.setHoveredUnUsedKey(unUsedKey)
+        });
+
+        jQuery(unUsedSelector).on('mouseleave', function(event) {
+            presenter.setHoveredUnUsedKey(null)
         });
     }
 

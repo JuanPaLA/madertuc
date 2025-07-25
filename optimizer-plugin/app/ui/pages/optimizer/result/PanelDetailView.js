@@ -36,6 +36,12 @@ class PanelDetailView {
 
             this.#renderPanelStats(panel);
 
+            let unusedForPanel = model.optimization.unUsed.filter(
+                it => String(it.panelId) === String(panelId)
+            );
+
+            this.#renderPanelUnusedDetails(panelId, unusedForPanel, model.hoveredUnUsedKey);
+
         })
     }
 
@@ -113,6 +119,41 @@ class PanelDetailView {
         container.append(panelTableDetails);
         jQuery(`#panel-content-${panelId}`).append(container);
     }
+
+    /**
+     *
+     * @param panelId
+     * @param {UnUsed[]} unusedList
+     * @param unUsedKey
+     */
+    #renderPanelUnusedDetails(panelId, unusedList, unUsedKey) {
+        if (!unusedList.length) return;
+
+        const container = jQuery(`
+            <div class="unused-simple-list" style="margin-top: 24px;">
+                <strong>Lista sobrantes</strong>
+                <div style="margin-top: 8px;"></div>
+            </div>
+        `);
+
+        unusedList.forEach((unused, i) => {
+            const code = `(s${i+1})`;
+
+            const cantidad = 1;
+            const base = unused.width;
+            const altura = unused.height;
+
+            let highlighted = unused.key === unUsedKey ? 'highlighted' : ''
+
+            const line = jQuery(`<div class="${highlighted}">${code} ${cantidad} de ${base} x ${altura}</div>`);
+            container.append(line);
+        });
+
+        // Inserta al final del bloque de piezas ubicadas
+        jQuery(`#panel-content-${panelId} .used-list`).append(container);
+    }
+
+
 
     /**
      * Returns a jQuery-compatible class string for edge visualization

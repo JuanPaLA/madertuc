@@ -13,6 +13,7 @@ class ResultOrderViewModel extends DefaultViewModel {
         this.optimization = optimization
         this.isLoading = false
         this.hoveredRowId = null
+        this.hoveredUnUsedKey = null
         this._addObserver(() => view.update(this))
     }
 
@@ -26,6 +27,13 @@ class ResultOrderViewModel extends DefaultViewModel {
 
     setHoveredRowId(rowId) {
         this.hoveredRowId = rowId;
+        this.hoveredUnUsedKey && this.setHoveredUnUsedKey(null)
+        this.notifyObservers(); // Will update all interested views
+    }
+
+    setHoveredUnUsedKey(unUsedKey) {
+        this.hoveredUnUsedKey = unUsedKey;
+        this.hoveredRowId && this.setHoveredRowId(null)
         this.notifyObservers(); // Will update all interested views
     }
 }

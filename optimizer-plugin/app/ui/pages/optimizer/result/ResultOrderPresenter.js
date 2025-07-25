@@ -15,4 +15,8 @@ class ResultOrderPresenter {
     setHoveredRowId(rowId) {
         this.#model.setHoveredRowId(rowId)
     }
+
+    setHoveredUnUsedKey(unUsedKey) {
+        this.#model.setHoveredUnUsedKey(unUsedKey)
+    }
 }
