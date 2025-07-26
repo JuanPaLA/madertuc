@@ -151,5 +151,30 @@ class EditOrderPresenter {
         this.#model.setGrainForRow(row, grain)
     }
 
+    async submit() {
+        let errors = this.#model.getValidationErrors()
+        if (errors.length > 0) {
+            this.view.showErrorDialog(errors)
+            return
+        }
+
+        try {
+            this.#model.setLoading(true)
+            const response = await this.#core.updateOrder().execute(this.#model);
+            const id = response.data.id
+            const svgString = response.data.render["1"];
+            const rendersDiv = document.getElementById("renders");
+            // Remove any previous renders if you want only the latest
+            rendersDiv.innerHTML = svgString;
+            //location.replace(`${location.origin}/optimizer/result/?order_id=${id}`)
+        } catch (error) {
+            console.log(error)
+            this.#model.setLoading(false)
+            alert(error)
+        } finally {
+            this.#model.setLoading(false)
+        }
+    }
+
 }
 

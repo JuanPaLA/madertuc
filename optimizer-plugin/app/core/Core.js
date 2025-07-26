@@ -13,4 +13,8 @@ class Core {
     deleteOrder() {
         return new DeleteOrder(this.#orderService)
     }
+
+    updateOrder() {
+        return new UpdateOrder(this.#orderService)
+    }
 }

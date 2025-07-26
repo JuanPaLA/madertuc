@@ -13,4 +13,10 @@ class OrderService {
      */
     async delete(orderId) {}
 
+    /**
+     * @param {EditOrderViewModel} model
+     * @returns {Promise<object>}
+     */
+    async update(model) {}
+
 }

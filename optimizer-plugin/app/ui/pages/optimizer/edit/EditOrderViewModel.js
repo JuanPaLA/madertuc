@@ -211,6 +211,68 @@ class EditOrderViewModel extends DefaultViewModel {
     }
 
     /*---------------HELPER METHODS---------------*/
+
+    getValidationErrors() {
+        const errors = [];
+        const errorsMap = {}
+        this.errorsMap = errorsMap
+
+        if (typeof this.projectName !== 'string' || this.projectName.trim().length === 0) {
+            errors.push('Nombre de proyecto es requerido');
+            errorsMap['projectName'] = 'Nombre de proyecto es requerido'
+        }
+        if (this.projectName.length > 100) {
+            errors.push('El nombre de proyecto no puede ser mayor a 100 caracteres');
+            errorsMap['projectName'] = 'El nombre de proyecto no puede ser mayor a 100 caracteres'
+        }
+
+        if (!this.customerNid || isNaN(parseInt(this.customerNid.replace('.', '')))) {
+            errors.push('El DNI tiene que ser un número válido');
+            errorsMap['customerNid'] = 'El DNI tiene que ser un número válido'
+        }
+
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!this.customerEmail || !emailRegex.test(this.customerEmail)) {
+            errors.push('Email de cliente no válido');
+            errorsMap['customerEmail'] = 'Email de cliente no válido'
+        }
+
+        if (!this.boardType) {
+            errors.push('Debes seleccionar un tipo de placa.');
+            errorsMap['boardType'] = 'Debes seleccionar un tipo de placa'
+        }
+
+        let anyFino = false, anyGrueso = false;
+        for (const row of this.rows) {
+            for (const side of Object.keys(row.edgeBandings)) {
+                if (row.edgeBandings[side] === EdgeBanding.FINO) anyFino = true;
+                if (row.edgeBandings[side] === EdgeBanding.GRUESO) anyGrueso = true;
+            }
+        }
+        if (anyFino && !this.narrowBanding) {
+            errors.push('Seleccionar canto fino.');
+            errorsMap['narrowBanding'] = 'Seleccionar canto fino.'
+        }
+        if (anyGrueso && !this.broadBanding) {
+            errors.push('Seleccionar canto grueso.');
+            errorsMap['broadBanding'] = 'Seleccionar canto grueso.'
+        }
+
+        this.rows.forEach((row, i) => {
+            if (!row.isValid()) {
+                errors.push(`Fila ${row.row} es invalida: dimensiones incorrectas.`);
+            } else {
+                if (!row.hasValidDimensions()) {
+                    errors.push(`Row ${row.row} has invalid dimensions.`);
+                }
+            }
+        });
+
+        this.errorsMap = errorsMap
+        this.notifyObservers()
+        return errors;
+    }
+
     /**
      * @param {string} edgeBanding
      * @param {string} edge

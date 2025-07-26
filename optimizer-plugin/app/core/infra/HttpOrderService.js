@@ -9,11 +9,40 @@ class HttpOrderService extends OrderService {
      * @returns {Promise<object>}
      */
     async create(model) {
-        const payload = this.#toRequest(model)
+        const payload = CreateOrderRequest.fromModel(model)
         const action = 'create_order'
         const endpoint = ubix_params.ajax_url
-        console.log(endpoint)
-        console.log(payload)
+
+        const data = {
+            action: action,
+            payload: payload
+        }
+
+        return new Promise((resolve, reject) => {
+            jQuery.ajax({
+                url: endpoint,
+                method: 'POST',
+                data: data,
+                action: action,
+                success: function(response) {
+                    resolve(response)
+                },
+                error: function(xhr, status, error) {
+                    reject({ status, error, response: xhr.responseText })
+                }
+            })
+        })
+    }
+
+    /**
+     * @param {EditOrderViewModel} model
+     * @returns {Promise<object>}
+     */
+    async update(model) {
+        const payload = UpdateOrderRequest.fromModel(model)
+        const action = 'update_order'
+        const endpoint = ubix_params.ajax_url
+
         const data = {
             action: action,
             payload: payload

@@ -249,7 +249,7 @@ class OptimizerPlugin {
 			$this->registerAndEnqueueScript('core', 'app/core/Core.js');
 			$this->registerAndEnqueueScript('order-service', 'app/core/models/OrderService.js');
 			$this->registerAndEnqueueScript('http-order-service', 'app/core/infra/HttpOrderService.js');
-			$this->registerAndEnqueueScript('create-order-use-case', 'app/core/app/CreateOrder.js');
+			$this->registerAndEnqueueScript('update-order-use-case', 'app/core/app/UpdateOrder.js');
 
 			$this->registerAndEnqueueScript('default-view', 'app/base/models/DefaultView.js');
 			$this->registerAndEnqueueScript('default-view-model', 'app/base/models/DefaultViewModel.js');

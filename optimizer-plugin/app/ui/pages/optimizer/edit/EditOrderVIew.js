@@ -21,6 +21,7 @@ class EditOrderVIew extends DefaultView {
             edgesModal: jQuery('#edges-modal'),
             edgeSelector: jQuery('#edge-selector'),
             errorModal: jQuery('#error-modal'),
+            optimizar: jQuery('#optimizar'),
         }
         this.renderConfigOptionTypes()
         this.setupListeners()
@@ -344,6 +345,13 @@ class EditOrderVIew extends DefaultView {
         this.presenter.setGrainForRow(row, value)
     }
 
+    /**
+     * {Event} event
+     */
+    async handleOptimizarSubmit(event) {
+        event.preventDefault()
+        await this.presenter.submit()
+    }
 
     setupListeners() {
         /*--------PROJECT METADATA HANDLERS-----------*/
@@ -367,6 +375,8 @@ class EditOrderVIew extends DefaultView {
         jQuery(document).on('click', '.edge-border', this.handleEdgeBorderSelection.bind(this))
         jQuery(document).on('change', '.comments', this.handleCommentsInput.bind(this))
         jQuery(document).on('change', '.select-grain', this.handleSelectGrain.bind(this))
+        /*--------SUBMIT------- */
+        this.nodes.optimizar.on('click', this.handleOptimizarSubmit.bind(this))
     }
 
     /**
@@ -421,4 +431,17 @@ class EditOrderVIew extends DefaultView {
         this.nodes.errorModal.find('p').text(error.message)
         this.nodes.errorModal[0].showModal()
     }
+
+    /**
+     * Displays an error dialog with a list of errors.
+     * @param {string[]} errors
+     */
+    showErrorDialog(errors) {
+        const $modal = this.nodes.errorModal;
+        const $list = jQuery('<ul></ul>');
+        errors.forEach(msg => $list.append(`<li>${msg}</li>`));
+        $modal.find('p').empty().append($list);
+        $modal[0].showModal();
+    }
+
 }
