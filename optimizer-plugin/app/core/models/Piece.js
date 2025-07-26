@@ -178,18 +178,24 @@ class Piece {
     }
 
     hasValidDimensions() {
-        if (this.base === null || this.height === null) return false
+    if (this.base == null || this.height == null) return false;
 
-        const minDimension = 80
-        const minSafeWidthOrHeight = 350
+    const rules = [
+        { side: 'left',    hasBanding: this.edgeBandings.left && this.edgeBandings.left !== '', dimension: this.height },
+        { side: 'right',   hasBanding: this.edgeBandings.right && this.edgeBandings.right !== '', dimension: this.height },
+        { side: 'top',     hasBanding: this.edgeBandings.top && this.edgeBandings.top !== '', dimension: this.base },
+        { side: 'bottom',  hasBanding: this.edgeBandings.bottom && this.edgeBandings.bottom !== '', dimension: this.base },
+    ];
 
-        const isBaseValid = this.base >= minDimension
-        const isHeightValid = this.height >= minDimension
-
-        const meetsSafetyMinimum = this.base >= minSafeWidthOrHeight || this.height >= minSafeWidthOrHeight
-
-        return isBaseValid && isHeightValid && meetsSafetyMinimum
+    for (const rule of rules) {
+        const min = rule.hasBanding ? 70 : 40;
+        if (rule.dimension < min) {
+            return false;
+        }
     }
+    return true;
+}
+
 
 
     setQuantity(value) {
