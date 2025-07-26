@@ -2,7 +2,7 @@ console.log('EditOrderViewModel')
 
 class EditOrderViewModel extends DefaultViewModel {
     /**
-     * @param {EditOrderVIew} view
+     * @param {EditOrderView} view
      * @param {Order} order
      * @param {Optimization} optimization
      */

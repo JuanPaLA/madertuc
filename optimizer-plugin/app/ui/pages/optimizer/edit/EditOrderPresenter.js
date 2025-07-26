@@ -12,7 +12,7 @@ class EditOrderPresenter {
      */
     constructor(core, order, optimization, ) {
         this.#core = core
-        this.#view = new EditOrderVIew(this)
+        this.#view = new EditOrderView(this)
         this.#model = new EditOrderViewModel(this.#view,order, optimization)
 
         this.#model.notifyObservers()

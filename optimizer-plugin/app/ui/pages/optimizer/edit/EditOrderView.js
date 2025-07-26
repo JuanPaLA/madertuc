@@ -1,6 +1,6 @@
 console.log('EditOrderVIew')
 
-class EditOrderVIew extends DefaultView {
+class EditOrderView extends DefaultView {
     /**
      * @param {EditOrderPresenter} presenter
      */
