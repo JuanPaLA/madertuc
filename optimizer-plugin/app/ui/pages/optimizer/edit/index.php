@@ -2,6 +2,11 @@
 
 ?>
 
+<script type="text/javascript">
+    const $ = jQuery
+    const ENVIRONMENT = <?php echo json_encode(ENVIRONMENT); ?>;
+</script>
+
 <div class="page-content">
     <main>
 

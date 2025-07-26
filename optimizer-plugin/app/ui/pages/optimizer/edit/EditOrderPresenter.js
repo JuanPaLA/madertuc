@@ -16,11 +16,140 @@ class EditOrderPresenter {
         this.#model = new EditOrderViewModel(this.#view,order, optimization)
 
         this.#model.notifyObservers()
-        console.log(this)
     }
 
+    /*--------PROJECT METADATA SETTERS-----------*/
+    /**
+     * @param {string} value
+     */
+    setProjectName(value) {
+        this.#model.setProjectName(value)
+    }
+
+    /**
+     * @param {string} value
+     */
+    setCustomerNID(value) {
+        this.#model.setCustomerNID(value)
+    }
+
+    /**
+     * @param {string} value
+     */
+    setCustomerName(value) {
+        this.#model.setCustomerName(value)
+    }
+
+    /**
+     * @param {string} value
+     */
+    setCustomerEmail(value) {
+        this.#model.setCustomerEmail(value)
+    }
+
+    /*--------PROJECT CONFIGS SETTERS-----------*/
+    /**
+     * @param {string} value
+     */
+    setBoardType(value) {
+        let type = BoardType.fromString(value)
+        this.#model.setBoardType(type)
+    }
+
+    /**
+     * @param {string} value
+     */
+    setNarrowBandingType(value) {
+        let type = NarrowEdgeBanding.fromString(value)
+        this.#model.setNarrowBandingType(type)
+    }
+
+    /**
+     * @param {string} value
+     */
+    setBroadBandingType(value) {
+        let type = BroadEdgeBanding.fromString(value)
+        this.#model.setBroadBandingType(type)
+    }
+
+
+
+    /*--------ROW METHODS-----------*/
     addRow() {
         this.#model.addNewPiece()
     }
+
+    /**
+     * @param {int} row
+     */
+    selectRow(row) {
+        this.#model.selectPieceByRow(row)
+    }
+
+    /**
+     * @param {number} row
+     */
+    cloneRow(row) {
+        this.#model.cloneRow(row)
+    }
+
+    /**
+     * @param {number} row
+     */
+    removeRow(row) {
+        this.#model.removePiece(row)
+    }
+
+    /*--------PIECE METHODS & SETTERS-----------*/
+    /**
+     * @param {number} row
+     * @param {number} value
+     */
+    setQuantityForRow(row, value) {
+        this.#model.setQuantityForRow(row, value)
+    }
+
+    /**
+     * @param {number} row
+     * @param {number} value
+     */
+    setHeightForRow(row, value){
+        this.#model.setHeightForRow(row, value)
+    }
+
+    /**
+     * @param {number} row
+     * @param {number} value
+     */
+    setBaseForRow(row, value) {
+        this.#model.setBaseForRow(row, value)
+    }
+
+    /**
+     * @param {string} side
+     */
+    updateSide(side) {
+        this.#model.updateSide(side)
+    }
+
+    /**
+     * @param {number} row
+     * @param {string} value
+     */
+    setCommentsForRow(value, row) {
+        value.length <= 256
+        && this.#model.setCommentsForRow(value, row)
+    }
+
+    /**
+     *
+     * @param {number} row
+     * @param {string} value
+     */
+    setGrainForRow(row, value) {
+        let grain = Grain.fromString(value)
+        this.#model.setGrainForRow(row, grain)
+    }
+
 }
 
