@@ -154,9 +154,9 @@ class Piece {
      */
     constructor(row) {
         this.row = row
-        this.quantity = 15
-        this.base = 250
-        this.height = 700
+        this.quantity = 1
+        this.base = 0
+        this.height = 0
         this.grain = Grain.LIBRE
         this.id = null
 
