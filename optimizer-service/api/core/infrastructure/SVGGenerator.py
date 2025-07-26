@@ -130,7 +130,6 @@ class SVGGenerator:
         margin = self.margin
         dash_length = 100
 
-        # Each corner: (x, y) = (margin, margin), etc.
         corners = [
             (margin, margin),  # Top-left
             (margin + panel_width, margin),  # Top-right
@@ -139,13 +138,11 @@ class SVGGenerator:
         ]
 
         for (x, y) in corners:
-            # X-direction: right (if on left edge), left (if on right edge)
             if x == margin:
                 x2 = x - dash_length
             else:
                 x2 = x + dash_length
 
-            # Y-direction: down (if on top edge), up (if on bottom edge)
             if y == margin:
                 y2 = y - dash_length
             else:
@@ -158,8 +155,8 @@ class SVGGenerator:
                 'x2': str(x2),
                 'y2': str(y),
                 'stroke': 'tomato',
-                'stroke-width': '2',
-                'stroke-dasharray': '8,6'  # You can adjust the pattern
+                'stroke-width': '4',
+                'stroke-dasharray': '8,6'
             })
 
             # Vertical dashed line
@@ -169,9 +166,42 @@ class SVGGenerator:
                 'x2': str(x),
                 'y2': str(y2),
                 'stroke': 'tomato',
-                'stroke-width': '2',
+                'stroke-width': '4',
                 'stroke-dasharray': '8,6'
             })
+
+            # --- Draw "5" inside the angle ---
+            offset = 30  # Try different values for your use-case
+            if x == margin and y == margin:
+                label_x = x - offset
+                label_y = y - offset
+                anchor = "end"
+            elif x == margin + panel_width and y == margin:
+                label_x = x + offset
+                label_y = y - offset
+                anchor = "start"
+            elif x == margin and y == margin + panel_height:
+                label_x = x - offset
+                label_y = y + offset
+                anchor = "end"
+            elif x == margin + panel_width and y == margin + panel_height:
+                label_x = x + offset
+                label_y = y + offset
+                anchor = "start"
+            else:
+                label_x, label_y = x, y
+                anchor = "middle"
+
+            ElementTree.SubElement(svg, 'text', {
+                'x': str(label_x),
+                'y': str(label_y),
+                'fill': 'tomato',
+                'font-size': '50',
+                'font-family': 'Arial',
+                'font-weight': 'bold',
+                'text-anchor': anchor,
+                'alignment-baseline': 'middle'
+            }).text = "5"
 
     def render_panel(self, svg, width: float, height: float, board_border_stroke: float):
         margin = self.margin
