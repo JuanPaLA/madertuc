@@ -91,7 +91,7 @@
 
             <div style="margin-top: 20px;">
                 <button id="optimizar" class="optimize-button">
-                    ⚙️ Optimizar cortes
+                    ⚙️ EDITAR OPTIMIZACIÓN DE ORDEN
                 </button>
             </div>
 

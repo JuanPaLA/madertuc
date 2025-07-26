@@ -20,7 +20,7 @@ class UpdateOrder {
 
 	}
 
-	public function execute(UpdateOrderRequest $request  ): array {
+	public function execute(UpdateOrderRequest $request  ): UpdateOrderResponse {
 		/** @var Row[] $rows */
 		$rows = [];
 		$orderId = $request->orderId;
@@ -40,6 +40,7 @@ class UpdateOrder {
 		$this->orders->update($order);
 
 		$this->optimizations->update($optimization);
-		return [];
+
+		return new UpdateOrderResponse($orderId);
 	}
 }

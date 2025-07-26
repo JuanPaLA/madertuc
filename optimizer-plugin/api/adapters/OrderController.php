@@ -243,9 +243,7 @@ class OrderController {
 			$response = $this->core->updateOrder()->execute($request);
 
 			wp_send_json_success([
-				'res' => $response,
-				'id' => $projectConfig,
-				'render' => $orderDto,
+				'id' => $response->orderId,
 			]);
 			exit;
 
