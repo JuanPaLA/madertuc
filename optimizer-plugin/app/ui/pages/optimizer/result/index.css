@@ -244,3 +244,27 @@ tr.highlighted, .highlighted {
     padding: 3px;
     font-weight: 700;
 }
+
+.edit-order-btn {
+    display: inline-flex;
+    align-items: center;
+    background-color: #0a7cff;
+    color: #fff;
+    border: none;
+    padding: 0.65em 1.5em;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 1px 4px rgba(10,124,255,0.10);
+    transition: background 0.2s, box-shadow 0.2s, transform 0.1s;
+    cursor: pointer;
+    margin-right: 10px;
+}
+.edit-order-btn:hover, .edit-order-btn:focus {
+    background-color: #065abd;
+    box-shadow: 0 2px 8px rgba(10,124,255,0.20);
+    transform: translateY(-1px) scale(1.01);
+    text-decoration: none;
+    outline: none;
+}

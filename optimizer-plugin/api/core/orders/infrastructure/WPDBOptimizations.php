@@ -134,4 +134,51 @@ class WPDBOptimizations implements Optimizations {
 		}
 	}
 
+	public function update(Optimization $optimization): int {
+		try {
+			// Prepare the JSON fields
+			$usedJson   = json_encode($optimization->used);
+			$unusedJson = json_encode($optimization->unUsed);
+			$renderJson = json_encode($optimization->render);
+
+			// Update the record by order_id (assuming 1:1 order_id to optimization)
+			$result = $this->wpdb->update(
+				$this->table,
+				[
+					'used'       => $usedJson,
+					'unused'     => $unusedJson,
+					'render'     => $renderJson,
+					'updated_at' => (new \DateTime())->format('Y-m-d H:i:s'),
+				],
+				[
+					'order_id' => $optimization->orderId,
+				],
+				[
+					'%s', // used
+					'%s', // unused
+					'%s', // render
+					'%s', // updated_at
+				],
+				[
+					'%d', // order_id
+				]
+			);
+
+			if ($result === false || $this->wpdb->last_error) {
+				throw new Exception("Failed to update optimization: " . $this->wpdb->last_error);
+			}
+			// Optionally, fetch the updated id (if you want to always return optimization id)
+			$row = $this->wpdb->get_row(
+				$this->wpdb->prepare("SELECT id FROM {$this->table} WHERE order_id = %d LIMIT 1", $optimization->orderId)
+			);
+			if (!$row) {
+				throw new Exception("Updated optimization not found for order_id: " . $optimization->orderId);
+			}
+			return (int)$row->id;
+
+		} catch (\Throwable $e) {
+			throw $e;
+		}
+	}
+
 }

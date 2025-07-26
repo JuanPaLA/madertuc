@@ -8,6 +8,7 @@ use OPTIMIZER\Api\core\base\domain\Pagination;
 use OPTIMIZER\Api\core\Core;
 use OPTIMIZER\Api\core\orders\app\useCases\createOrder\CreateOrderRequest;
 use OPTIMIZER\Api\core\orders\app\useCases\searchOrdersData\SearchOrdersDataRequest;
+use OPTIMIZER\Api\core\orders\app\useCases\updateOrder\UpdateOrderRequest;
 use OPTIMIZER\Api\core\orders\domain\dtos\OrderDto;
 use OPTIMIZER\Api\core\orders\domain\ProjectConfig;
 
@@ -24,6 +25,7 @@ class OrderController {
         add_action( 'wp_ajax_nopriv_upload_order_file', [ $this, 'handleUploadOrderFile' ] );
 	    add_action('wp_ajax_download_order_template', [$this, 'handleDownloadOrderTemplate']);
 	    add_action('wp_ajax_download_order_file', [$this, 'handleDownloadOrderFile']);
+	    add_action('wp_ajax_update_order', [$this, 'handleUpdateOrder']);
     }
 
 	#[NoReturn] public function handleDownloadOrderFile(): void {
@@ -195,7 +197,8 @@ class OrderController {
             $response = $this->core->createOrder()->execute(new CreateOrderRequest($oderDto, $projectConfig));
 
             wp_send_json_success([
-                'id' => $response->optimization->orderId
+                'id' => $response->optimization->orderId,
+	            'render' => $response->optimization->render
             ]);
             exit;
 
@@ -219,5 +222,52 @@ class OrderController {
 	        );
         }
     }
+
+	public function handleUpdateOrder(): void {
+		try {
+			$payload = $_POST['payload'] ?? null;
+			if (!is_array($payload)) {
+				throw new \Exception("Missing or invalid 'payload'");
+			}
+
+			$orderId = $payload['order_id'] ?? null;
+			if (!$orderId) {
+				throw new \Exception("Missing 'order_id'");
+			}
+
+			$projectConfig = ProjectConfig::fromArray($payload);
+
+			$orderDto = OrderDto::fromArray($payload);
+			$request = new UpdateOrderRequest( orderId: $orderId, dto: $orderDto, config: $projectConfig );
+
+			$response = $this->core->updateOrder()->execute($request);
+
+			wp_send_json_success([
+				'res' => $response,
+				'id' => $projectConfig,
+				'render' => $orderDto,
+			]);
+			exit;
+
+		} catch (\RuntimeException $e) {
+			wp_send_json_error(
+				["message" => "Problema al ejecutar actualización. Considere reducir carga del pedido."],
+				500,
+			);
+		} catch (\Exception $e) {
+			wp_send_json_error(
+				["message" => "parameter error {$e->getMessage()}"],
+				403,
+			);
+		} catch (\Throwable $e) {
+			wp_send_json_error(
+				[
+					"message" => "Actualización no resulta. Intenta reducir la carga de la orden.",
+					"error" => "parameter error {$e->getMessage()}",
+				],
+				404,
+			);
+		}
+	}
 
 }

@@ -208,4 +208,56 @@ class WPDBOrders implements Orders {
 		}
 	}
 
+	public function update(Order $order): int {
+		try {
+			$this->wpdb->query('START TRANSACTION');
+
+			$result = $this->wpdb->update(
+				$this->order_table,
+				[
+					'project_name'  => $order->getProjectName(),
+					'customer_name' => $order->getCustomerName(),
+					'customer_nid'  => $order->getCustomerNID(),
+					'customer_email'=> $order->getCustomerEmail(),
+					'config'        => json_encode($order->config),
+					'updated_at'    => $order->getUpdatedAt()->format('Y-m-d H:i:s'),
+				],
+				[
+					'id' => $order->getId(),
+				],
+				[
+					'%s', '%s', '%s', '%s', '%s', '%s',
+				],
+				[
+					'%d',
+				]
+			);
+
+			if ($this->wpdb->last_error) {
+				throw new \Exception("Failed to update order: " . $this->wpdb->last_error);
+			}
+
+			// Delete all existing rows for this order (reset)
+			$this->wpdb->delete(
+				$this->rows_table,
+				[ 'order_id' => $order->getId() ],
+				[ '%d' ]
+			);
+
+			if ($this->wpdb->last_error) {
+				throw new \Exception("Failed to delete previous order rows: " . $this->wpdb->last_error);
+			}
+
+			// Re-insert all new rows (pieces)
+			$this->createPieces($order);
+
+			$this->wpdb->query('COMMIT');
+			return $order->getId();
+
+		} catch (\Throwable $e) {
+			$this->wpdb->query('ROLLBACK');
+			throw $e;
+		}
+	}
+
 }

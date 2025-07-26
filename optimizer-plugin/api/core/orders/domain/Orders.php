@@ -14,4 +14,6 @@ interface Orders {
 	 * @throws \Throwable on DB failure or order not found
 	 */
 	public function delete( int $orderId ): void;
+
+	public function update( Order $order ): int;
 }

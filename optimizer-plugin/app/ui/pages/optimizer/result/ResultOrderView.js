@@ -23,6 +23,7 @@ class ResultOrderView extends DefaultView {
             svgContainer: jQuery('#svg-container'),
             headerPrintButton: jQuery('#header-print-button'),
             headerExcelButton: jQuery('#header-excel-button'),
+            editOrderButton: jQuery('#edit-order-button'),
         }
 
         this.pdfRenderer = new PDFRendererView()
@@ -42,6 +43,7 @@ class ResultOrderView extends DefaultView {
         this.setLoader(model.isLoading)
         this.renderPrintButton(model)
         this.#renderDownloadOrderExcelInstruction(model.order)
+        this.#renderEditOrderButton(model.order)
     }
 
     /**
@@ -51,6 +53,16 @@ class ResultOrderView extends DefaultView {
         this.nodes.headerExcelButton.attr(
             'href',
             `${PUBLIC_URL}/wp-admin/admin-ajax.php?action=download_order_file&order_id=${encodeURIComponent(order.id)}`
+        )
+    }
+
+    /**
+     * @param {Order} order
+     */
+    #renderEditOrderButton(order) {
+        this.nodes.editOrderButton.attr(
+            'href',
+            `${PUBLIC_URL}/optimizer/edit/?order_id=${encodeURIComponent(order.id)}`
         )
     }
 

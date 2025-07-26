@@ -7,6 +7,7 @@ use OPTIMIZER\Api\core\orders\app\useCases\createOrder\CreateOrder;
 use OPTIMIZER\Api\core\orders\app\useCases\deleteOrder\DeleteOrder;
 use OPTIMIZER\Api\core\orders\app\useCases\getOrderData\GetOrderData;
 use OPTIMIZER\Api\core\orders\app\useCases\searchOrdersData\SearchOrdersData;
+use OPTIMIZER\Api\core\orders\app\useCases\updateOrder\UpdateOrder;
 use OPTIMIZER\Api\core\orders\domain\Optimizations;
 use OPTIMIZER\Api\core\orders\domain\Optimizer;
 use OPTIMIZER\Api\core\orders\domain\OrderRender;
@@ -53,5 +54,9 @@ class Core {
 
 	public function deleteOrder(): DeleteOrder {
 		return new DeleteOrder(orders: $this->orders, optimizations: $this->optimizations);
+	}
+
+	public function updateOrder(): UpdateOrder {
+		return new  UpdateOrder($this->orders, $this->optimizer, $this->optimizations);
 	}
 }

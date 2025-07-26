@@ -9,6 +9,7 @@
 <div class="page-content order-detail">
     <main class="container">
         <div style="display:flex; justify-content: flex-end; margin: 10px 0;">
+            <a href="" id="edit-order-button" class="edit-order-btn">Editar orden</a>
             <button id="header-print-button">🖨️ Imprimir Orden de trabajo</button>
             <a href="" id="header-excel-button">🖨️ Descargar Excel</a>
         </div>
@@ -77,6 +78,8 @@
 
         let order = Order.map(ubix_params.order)
         let optimization = Optimization.map(ubix_params.result, ubix_params.order.cutItems)
+
+        console.log(optimization.unUsed)
 
         let presenter = new ResultOrderPresenter(order, optimization)
     });
