@@ -74,4 +74,32 @@ class CutItem {
         return $allCutItems;
     }
 
+	public function getNarrowEdgeBandingLength(): float {
+		$total = 0.0;
+		foreach ($this->borders as $border) {
+			if ($border->edgeBanding === EdgeBanding::FINO) {
+				$total += $this->getBorderLength($border->edge);
+			}
+		}
+		return $total;
+	}
+
+	public function getBroadEdgeBandingLength(): float {
+		$total = 0.0;
+		foreach ($this->borders as $border) {
+			if ($border->edgeBanding === EdgeBanding::GRUESO) {
+				$total += $this->getBorderLength($border->edge);
+			}
+		}
+		return $total;
+	}
+
+	private function getBorderLength(Edge $edge): float {
+		return match ( $edge ) {
+			Edge::LEFT, Edge::RIGHT => $this->height,
+			Edge::TOP, Edge::BOTTOM => $this->width
+		};
+	}
+
+
 }

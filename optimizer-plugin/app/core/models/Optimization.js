@@ -21,6 +21,30 @@ class Optimization {
         this.panels = panels;
     }
 
+    /** @returns {number} */
+    getPanelCount() {
+        return this.panels?.length || 0;
+    }
+
+    /** @returns {number} */
+    getTotalNarrowEdgeBandingLength() {
+        if (!this.panels) return 0;
+        return this.panels.reduce(
+            (sum, panel) => sum + (panel.narrowEdgeBandingLength || 0),
+            0
+        );
+    }
+
+    /** @returns {number} */
+    getTotalBroadEdgeBandingLength() {
+        if (!this.panels) return 0;
+        return this.panels.reduce(
+            (sum, panel) => sum + (panel.broadEdgeBandingLength || 0),
+            0
+        );
+    }
+
+
     /**
      * @param {Object} data
      * @param {number} data.id

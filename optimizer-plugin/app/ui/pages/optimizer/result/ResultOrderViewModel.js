@@ -18,6 +18,28 @@ class ResultOrderViewModel extends DefaultViewModel {
     }
 
     /**
+     *
+     * @return {number}
+     */
+    getPanelCount() {
+        return this.optimization.getPanelCount()
+    }
+
+    /**
+     * @returns {number} Narrow edgebanding length in meters, rounded to 2 decimals
+     */
+    getTotalNarrowBandingLengthMt() {
+        return Math.round((this.optimization.getTotalNarrowEdgeBandingLength() / 1000) * 100) / 100;
+    }
+
+    /**
+     * @returns {number} Broad edgebanding length in meters, rounded to 2 decimals
+     */
+    getTotalBroadBandingLengthMt() {
+        return Math.round((this.optimization.getTotalBroadEdgeBandingLength() / 1000) * 100) / 100;
+    }
+
+    /**
      * @param {boolean} value
      */
     setLoading(value) {

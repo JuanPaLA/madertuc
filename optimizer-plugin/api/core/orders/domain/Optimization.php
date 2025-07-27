@@ -18,13 +18,25 @@ class Optimization {
     public function __construct(
         public readonly int $id,
         public readonly int $orderId,
-        public readonly array $unUsed,
-        public readonly array $used,
+        public array $unUsed,
+        public array $used,
         public readonly array $render,
         public readonly array $cutItems,
     ) {
-        $this->panelCount = $this->countUniquePanelIds();
-        $this->panels = $this->buildPanels($this->cutItems);
+	    $usedPanelIds = [];
+	    foreach ($used as $u) {
+		    $usedPanelIds[$u->panelId] = true;
+	    }
+	    $usedPanelIds = array_keys($usedPanelIds);
+
+	    $filteredUsed = array_filter($used, fn($u) => in_array($u->panelId, $usedPanelIds));
+	    $filteredUnUsed = array_filter($unUsed, fn($u) => in_array($u->panelId, $usedPanelIds));
+
+	    $this->used = array_values($filteredUsed);
+	    $this->unUsed = array_values($filteredUnUsed);
+
+	    $this->panelCount = $this->countUniquePanelIds();
+	    $this->panels = $this->buildPanels($this->cutItems);
     }
 
     /**
@@ -45,14 +57,19 @@ class Optimization {
             $usedCuts = array_filter($this->used, fn($used) => $used->panelId == $panelId);
             $unUsedCuts = array_filter($this->unUsed, fn($unUsed) => $unUsed->panelId == $panelId);
 
-            // Count and sum surfaces
-            $usedSurface = 0.0;
+	        $usedSurface = 0.0;
+	        $narrowLength = 0.0;
+	        $broadLength = 0.0;
+
 	        /** @var Used $used */
 	        foreach ($usedCuts as $used) {
-                $cutItem = $cutItemsByRowId[$used->itemId];
-                $width = $cutItem->can_rotate && $used->rotate ? $cutItem->height : $cutItem->width;
-                $height = $cutItem->can_rotate && $used->rotate ? $cutItem->width : $cutItem->height;
-                $usedSurface += $width * $height;
+		        $cutItem = $cutItemsByRowId[$used->itemId];
+				if (is_null($cutItem)) continue;
+		        $width = $cutItem->can_rotate && $used->rotate ? $cutItem->height : $cutItem->width;
+		        $height = $cutItem->can_rotate && $used->rotate ? $cutItem->width : $cutItem->height;
+		        $usedSurface += $width * $height;
+		        $narrowLength += $cutItem->getNarrowEdgebandingLength();
+		        $broadLength  += $cutItem->getBroadEdgebandingLength();
             }
 
             $unUsedSurface = 0.0;
@@ -64,14 +81,15 @@ class Optimization {
             $usedPercentage = $totalSurface > 0 ? ($usedSurface / $totalSurface) * 100 : 0;
             $unUsedPercentage = $totalSurface > 0 ? ($unUsedSurface / $totalSurface) * 100 : 0;
 
-            // Create Panel
             $panels[] = new Panel(
                 panelId: $panelId,
                 cuts: count($usedCuts) + count($unUsedCuts),
                 unUsedCuts: count($unUsedCuts),
                 usedCuts: count($usedCuts),
                 unUsedSurface: $unUsedPercentage,
-                usedSurface: $usedPercentage
+                usedSurface: $usedPercentage,
+                narrowEdgeBandingLength: $narrowLength,
+                broadEdgeBandingLength: $broadLength
             );
         }
 

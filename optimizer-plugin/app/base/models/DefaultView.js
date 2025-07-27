@@ -94,7 +94,7 @@ class DefaultView {
             });
         }
 
-        const $nav = jQuery('<nav class="optimizer-nav" style="padding:1em; background:#f5f5f5; margin-bottom:2em;"></nav>');
+        const $nav = jQuery('<nav class="optimizer-nav" style="padding:1em; background:#f5f5f5;;"></nav>');
         const $ul = jQuery('<ul style="display:flex; gap:1em; list-style:none;"></ul>');
 
         routes.forEach(route => {

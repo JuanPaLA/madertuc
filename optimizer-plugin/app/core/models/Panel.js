@@ -9,14 +9,19 @@ class Panel {
      * @param {number} usedCuts - count of used cuts
      * @param {number} unUsedSurface - percentage of unused surface
      * @param {number} usedSurface - percentage of used surface
+     * @param {number} narrowEdgeBandingLength
+     * @param {number} broadEdgeBandingLength
      */
-    constructor(panelId, cuts, unUsedCuts, usedCuts, unUsedSurface, usedSurface) {
+    constructor(panelId, cuts, unUsedCuts, usedCuts, unUsedSurface, usedSurface, narrowEdgeBandingLength, broadEdgeBandingLength ) {
         this.panelId = panelId;
         this.cuts = cuts;
         this.unUsedCuts = unUsedCuts;
         this.usedCuts = usedCuts;
         this.unUsedSurface = unUsedSurface;
         this.usedSurface = usedSurface;
+        this.narrowEdgeBandingLength = narrowEdgeBandingLength
+        this.broadEdgeBandingLength = broadEdgeBandingLength
+        console.log(this)
     }
 
     /**
@@ -27,6 +32,8 @@ class Panel {
      * @param {number} data.usedCuts
      * @param {number} data.unUsedSurface
      * @param {number} data.usedSurface
+     * @param {number} data.narrowEdgeBandingLength
+     * @param {number} data.broadEdgeBandingLength
      * @returns {Panel}
      */
     static map(data) {
@@ -36,7 +43,9 @@ class Panel {
             data.unUsedCuts,
             data.usedCuts,
             data.unUsedSurface,
-            data.usedSurface
+            data.usedSurface,
+            data.narrowEdgeBandingLength,
+            data.broadEdgeBandingLength,
         );
     }
 

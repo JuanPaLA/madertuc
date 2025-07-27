@@ -24,6 +24,9 @@ class ResultOrderView extends DefaultView {
             headerPrintButton: jQuery('#header-print-button'),
             headerExcelButton: jQuery('#header-excel-button'),
             editOrderButton: jQuery('#edit-order-button'),
+            boardCount : jQuery("#board-count"),
+            narrowBandingLength : jQuery("#narrow-banding-length"),
+            broadBandingLength : jQuery("#broad-banding-length"),
         }
 
         this.pdfRenderer = new PDFRendererView()
@@ -36,7 +39,7 @@ class ResultOrderView extends DefaultView {
      * @param {ResultOrderViewModel} model
      */
     update(model) {
-        this.renderProjectDetails(model.order)
+        this.renderProjectDetails(model.order, model.getPanelCount(), model.getTotalNarrowBandingLengthMt(), model.getTotalBroadBandingLengthMt())
         this.renderRequestedPieces(model.order.rows)
         this.renderOptimizationResults(model.optimization)
         this.renderPanelDetails(model)
@@ -96,17 +99,27 @@ class ResultOrderView extends DefaultView {
 
     /**
      * @param {Order} order
+     * @param {number} boardCount
+     * @param {number} narrowLength
+     * @param {number} broadLength
      */
-    renderProjectDetails(order) {
+    renderProjectDetails(order, boardCount, narrowLength, broadLength) {
+        /*Metadata Detaisl*/
         this.nodes.projectName.text(order.projectName)
         this.nodes.customerName.text(order.customerName)
         this.nodes.customerNID.text(order.customerNID)
         this.nodes.customerEmail.text(order.customerEmail)
         this.nodes.createdAt.text(order.createdAt)
         this.nodes.updatedAt.text(order.updatedAt)
+        /*Config details*/
         this.nodes.boardType.text(order.config.boardType)
         this.nodes.narrowBanding.text(order.config.narrowBanding)
         this.nodes.broadBanding.text(order.config.broadBanding)
+        /*Supply details*/
+        this.nodes.boardCount.text(`${boardCount}`)
+        this.nodes.narrowBandingLength.text(narrowLength)
+        this.nodes.broadBandingLength.text(broadLength)
+
     }
 
     /**
@@ -147,9 +160,11 @@ class ResultOrderView extends DefaultView {
             let panel = jQuery(`<div id="panel-${panelId}" class="panel"></div>`);
 
             const svgContainer = jQuery(`
-                <div class="svg-panel" data-panel-id="${panelId}">                    
+                <div class="svg-panel" data-panel-id="${panelId}" style="max-width: 60%;">                    
                     <h3>Panel ${panelId}</h3>
+                    <div style="transform: scale(0.80); transform-origin: top left; display: inline-block;">
                     ${svg}
+                    </div>
                 </div>
             `);
 
