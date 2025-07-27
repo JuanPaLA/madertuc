@@ -37,6 +37,7 @@ class EditOrderView extends DefaultView {
         this.renderConfigDetails(model.order)
         this.renderModalDetails(model.selectedPiece)
         this.renderEdges(model.selectedPiece, model.broadBanding, model.narrowBanding)
+        this.setLoader(model.isLoading)
     }
 
     /**

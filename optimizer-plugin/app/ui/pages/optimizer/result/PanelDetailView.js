@@ -87,8 +87,8 @@ class PanelDetailView {
                     <td>${visualization}</td>
                     <td>(${rowId})</td>
                     <td>${rowCount}</td>
-                    <td>${aRowCut.width}</td>
                     <td>${aRowCut.height}</td>
+                    <td>${aRowCut.width}</td>
                     <td>${rowPiece.comments || ''}</td>
                 </tr>
             `)
@@ -106,8 +106,8 @@ class PanelDetailView {
                             <th style="border-bottom: 1px solid #ccc; padding: 4px;" colSpan="">T</th>
                             <th style="border-bottom: 1px solid #ccc; padding: 4px;" colSpan="">Ref.</th>
                             <th style="border-bottom: 1px solid #ccc; padding: 4px;" colSpan="">Cant.</th>
-                            <th style="border-bottom: 1px solid #ccc; padding: 4px;" colSpan="">Base</th>
-                            <th style="border-bottom: 1px solid #ccc; padding: 4px;" colSpan="">Altura</th>
+                            <th style="border-bottom: 1px solid #ccc; padding: 4px;" colSpan="">Largo</th>
+                            <th style="border-bottom: 1px solid #ccc; padding: 4px;" colSpan="">Ancho</th>
                             <th style="border-bottom: 1px solid #ccc; padding: 4px;" colSpan="2">Detalle</th>
                         </tr>
                         </thead>
