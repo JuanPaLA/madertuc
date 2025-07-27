@@ -39,7 +39,8 @@ class SearchQuery {
                 updated_at as updatedAt, 
                 customer_name as customerName, 
                 project_name as projectName,
-                customer_nid as customerNID
+                customer_nid as customerNID,
+            	config
             FROM 
                 {$table}
             {$whereClause}
@@ -58,6 +59,7 @@ class SearchQuery {
         $items = array_map(function ($item) {
             $item['createdAt'] = new \DateTime($item['createdAt']);
             $item['updatedAt'] = new \DateTime($item['updatedAt']);
+			$item['config'] = json_decode($item['config']);
             return $item;
         }, $items);
 

@@ -84,17 +84,22 @@ class ResultsOrderView extends DefaultView {
             const row = $(`
                 <tr>
                     <td>${order.id}</td>
-                    <td>${order.projectName}</td>
                     <td>${order.customerName}</td>
+                    <td>${order.projectName}</td>
+                    <td>${order.config?.boardType?.toLowerCase()}</td>
                     <td>${this.#formatDate(order.createdAt)}</td>                    
                     <td style="display: flex; justify-content: space-evenly;">
-                        <a href="/optimizer/result/?order_id=${order.id}" target="_blank" class="btn btn-sm">
+                        <a href="/optimizer/result/?order_id=${order.id}" class="btn btn-sm">
                             <span style="color:red;">🔍</span>                            
                         </a>                       
-                        <a class="delete-button" data-order-id="${order.id}" href="#" target="_blank" class="btn btn-sm" onclick="${this.#handleDeleteClick.bind(this)}">
+                        <a href="/optimizer/edit/?order_id=${order.id}" class="btn btn-sm">
+                            <span style="color:blue;">✏️</span>                            
+                        </a>                       
+                        <a class="delete-button" data-order-id="${order.id}" href="#" class="btn btn-sm" onclick="${this.#handleDeleteClick.bind(this)}">
                             <span style="color:red;">🗑️</span>                            
                         </a>                       
                     </td>
+
                 </tr>
             `)
 

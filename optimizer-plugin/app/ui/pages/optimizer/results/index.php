@@ -36,8 +36,9 @@
                 <thead>
                 <tr>
                     <th># <span id="order-id-column"></span></th>
-                    <th>Proyecto</th>
                     <th>Cliente</th>
+                    <th>Proyecto</th>
+                    <th>Placa</th>
                     <th>Creación</th>
                     <th>Acciones</th>
                 </tr>
