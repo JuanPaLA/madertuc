@@ -28,15 +28,15 @@ class OpCutOptimizer(Optimizer):
                 result = calculate(method=Method.FORWARD_GREEDY, params=params)
                 return result
             except common.UnresolvableError:
-                print(f"Attempt {attempt}: UnresolvableError, trying with more panels.")
+                logging.info(f"Attempt {attempt}: UnresolvableError, trying with more panels.")
                 continue
             except Exception as e:
                 logging.error(f"Error during calculation on attempt {attempt}: {type(e).__name__}: {e}", exc_info=True)
                 if str(e) == "result is done":
-                    print(f"Attempt {attempt}: result is done, trying with more panels.")
-                    print(result)
+                    logging.info(f"Attempt {attempt}: result is done, trying with more panels.")
+                    logging.info(result)
                     continue
-                print(f"Unexpected error during calculation: {str(e)}")
+                logging.info(f"Unexpected error during calculation: {str(e)}")
                 raise
         if result is None:
             raise common.UnresolvableError(f"Could not resolve with up to {max_panels} panels.")
