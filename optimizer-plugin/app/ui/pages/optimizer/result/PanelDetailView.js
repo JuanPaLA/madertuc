@@ -87,8 +87,8 @@ class PanelDetailView {
                     <td>${visualization}</td>
                     <td>(${rowId})</td>
                     <td>${rowCount}</td>
-                    <td>${aRowCut.height}</td>
-                    <td>${aRowCut.width}</td>
+                    <td>${aRowCut.height.toFixed(2)}</td>
+                    <td>${aRowCut.width.toFixed(2)}</td>
                     <td>${rowPiece.comments || ''}</td>
                 </tr>
             `)

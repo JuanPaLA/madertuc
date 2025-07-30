@@ -136,8 +136,8 @@ class ResultOrderView extends DefaultView {
                 <tr>
                     <td>(${piece.row})</td>
                     <td>${piece.quantity}</td>
-                    <td>${piece.base} mm</td>
                     <td>${piece.height} mm</td>
+                    <td>${piece.base} mm</td>
                     <td>${piece.grain}</td>
                     <td>
                         ${visualization}

@@ -90,8 +90,8 @@
                 <tr>
                     <th>#</th>
                     <th>Cantidad</th>
-                    <th>Base</th>
-                    <th>Altura</th>
+                    <th>Alto</th>
+                    <th>Ancho</th>
                     <th>Veta</th>
                     <th>Cantos</th>
                     <th>Comentarios</th>
