@@ -18,7 +18,7 @@ class RemoteOptimizer implements Optimizer {
 
         $response = wp_remote_post('http://flask:4000/api/v1/optimize/madertuc/calculate', array(
             'method'    => 'POST',
-            'timeout'   => 600,
+            'timeout'   => 1000,
             'headers'   => array('Content-Type' => 'application/json'),
             'body'      => json_encode(array(
                 'settings' => [
